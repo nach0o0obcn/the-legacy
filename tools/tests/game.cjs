@@ -9,7 +9,13 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve('index.
  p.on('pageerror',err=>errors.push(err.message))
  await p.goto(url)
  await p.evaluate(()=>Promise.all(worlds.map(w=>w.img.decode())))
+ async function duel(){
+  await p.click('#duel')
+  await p.locator('#grid button').nth(0).click()
+  await p.locator('#grid button').nth(1).click()
+ }
  for(let i=0;i<7;i++){
+  await duel()
   await p.locator('nav button').nth(i).click()
   await p.click('#start')
   assert.equal(await p.evaluate(()=>stage),i)
@@ -28,6 +34,7 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve('index.
  await p.click('#sound')
  await p.reload()
  assert.deepEqual(await p.evaluate(()=>[stage,sound]),[6,false])
+ await duel()
  await p.click('#start')
  await p.keyboard.down('ArrowRight')
  await p.keyboard.down('x')
@@ -38,6 +45,7 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve('index.
  await p.click('#again')
  assert.equal(await p.evaluate(()=>fighters[0].hp),100)
  await p.click('#back')
+ await duel()
  for(const [width,height] of [[390,844],[844,390],[375,667],[768,1024]]){
   await p.setViewportSize({width,height})
   const rect=await p.locator('#start').boundingBox()

@@ -1,9 +1,10 @@
-const cooldown=8
 function castSpecial(f,target){
- const duration=[1,1.35,1,1.15,2.4,1.55,1.85,1.3][f.id]
+ if(f.combo!==5)return
+ if(f===fighters[0])run.specials++
+ const duration=[1,1.35,1,1.15,2.4,1.55,1.85,1.3,1.25][f.id]
  f.cast={start:time,end:time+duration,duration,target,hit:false,beat:-1}
- f.next=time+cooldown
- const hz=[170,720,380,500,130,480,88,940][f.id]
+ f.combo=0
+ const hz=[170,720,380,500,130,480,88,940,290][f.id]
  note(hz,hz*(f.id===6?.25:1.55),duration,.22,f.id===6?'sawtooth':'triangle')
 }
 function progress(f){
@@ -24,11 +25,11 @@ function runSpecial(f,dt){
    note(freq*1.5,freq*1.49,.22,.07)
   }
  }
- if(!s.hit&&p>=[.55,.61,.55,.44,.12,.43,.48,.44][f.id]){
+ if(!s.hit&&p>=[.55,.61,.55,.44,.12,.43,.48,.44,.58][f.id]){
   s.hit=true
   if(f.id===3)t.slow=time+5
   else{
-   damage(t,f.id>=6?30:20,f.dir)
+   damage(t,f.id===6||f.id===7?30:20,f.dir,f)
    if(f.id===4){t.stun=s.end;t.cast=null;t.attack=0}
    if(f.id===6){t.v=825;t.fly=f.dir*695}
   }
@@ -101,7 +102,22 @@ function effects(f){
  c.save()
  c.globalAlpha=Math.min(1,(1-p)*5)
  c.shadowBlur=12;c.shadowColor=col
- if(id===0||id===2){
+ if(id===8){
+  for(let j=0;j<3;j++){
+   const k=(p-j*.13)/.58
+   if(k<0||k>1)continue
+   c.save()
+   c.translate(x+dx*k,y+dy*k-(90+j*38)*sin(k*Math.PI))
+   c.rotate(f.dir*(k*6.28+j))
+   c.shadowBlur=0
+   oval(0,0,34,21,'#472136')
+   oval(0,0,31,18,'#ffb934')
+   for(let n=-3;n<=3;n++)oval(8*n,-11+abs(n)*2,7,9,['#75c832','#9b3920','#ec3943','#71332c'][n+3&3])
+   oval(0,5,30,13,'#ffe177')
+   for(let n=-2;n<=2;n++)oval(n*9,6+sin(n*3)*6,2,2,'#dc8523')
+   c.restore()
+  }
+ }else if(id===0||id===2){
   for(let j=0;j<48;j++){
    const k=(p-j*.009)/.55
    if(k<0||k>1)continue

@@ -3,13 +3,16 @@
 Nuevo videojuego web, sucesor espiritual de MATHERHAPERS, con nombre, temática,
 personajes y mecánicas propios.
 
-Demo local v0.2.0. Abre index.html con doble clic. Elige tu personaje y el de la CPU, selecciona una miniatura y pulsa Luchar.
-Pulsa C o Especial para activar el poder. Se recarga en ocho segundos.
-Los rostros necesitan las fotos originales de Personajes en este equipo. No se incluyen en Git ni en la caché del juego. No publiques la carpeta local.
+Demo local v0.4.0. Abre The-Legacy-Caras.html con doble clic para jugar con los retratos integrados. Contiene recortes personales. Mantén este archivo privado hasta obtener permiso para distribuirlo.
+También puedes abrir index.html para jugar desde el proyecto. Elige 1 vs CPU u Oleadas, selecciona tu personaje y el escenario y pulsa Luchar.
+En Oleadas tendrás ocho rivales diferentes. Al finalizar puedes guardar tu nombre y consultar Resultados en el mismo navegador y archivo.
+Encadena cinco golpes sin fallar ni recibir daño. Cuando se iluminen los cinco segmentos, pulsa C o Especial. La carga completa se conserva hasta usarla.
+The-Legacy-WhatsApp.html reúne el juego con máscaras de colores en un solo archivo. Ábrelo en el navegador.
+El index.html de desarrollo requiere las fotos originales de Personajes. No se incluyen en Git. No publiques la carpeta local.
 Usa las flechas para moverte y saltar, Z para golpear y X para dar una patada.
 En pantallas táctiles hay botones. Activa o silencia el audio en la esquina superior.
 La caché sin conexión requiere HTTPS o localhost. La demo también funciona como archivo local.
-Para probar con Playwright instalado y Microsoft Edge ejecuta `node tools/tests/game.cjs` y `node tools/tests/avatars.cjs`.
+Para probar con Playwright instalado y Microsoft Edge ejecuta `node tools/tests/game.cjs`, `node tools/tests/avatars.cjs` y `node tools/tests/waves.cjs`.
 
 ## Documentos
 - [docs/PROMPT-MAESTRO.md](docs/PROMPT-MAESTRO.md) — reglas de trabajo del proyecto.

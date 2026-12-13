@@ -16,7 +16,9 @@ const roster=[
  ['Luuk','Dino','Rugido · −30 y lanzamiento','#68eea6','#188171',[
  ['Luuuks',81,73,84,103],['Luuk',84,54,64,78],['Luuks',86,56,84,106],['Luukkk',78,44,55,76]]],
  ['Emma','Mirada de ángel','Destello celestial · −30','#ffcf59','#b85678',[
- ['Emma',75,37,39,47],['Dina',75,39,38,33],['Emma Dina',77,36,39,36],['Emmaaa',71,29,39,46]]]
+ ['Emma',75,37,39,47],['Dina',75,39,38,33],['Emma Dina',77,36,39,36],['Emmaaa',71,29,39,46]]],
+ ['Vic','Taco a peso','Carne de perro · −20','#ffad3e','#bb4631',
+  Array(4).fill(['Vic tio',80,76,78,101])]
 ].map(([name,power,detail,color,shade,photos])=>{
  const faces=photos.map(([file,x,y,w,h])=>{
   const sprite=document.createElement('canvas'),img=new Image()
@@ -41,18 +43,32 @@ const picks=[0,1].map((n)=>Number(localStorage['legacyPlayer'+n]??n))
 let slot=0
 function portrait(f,x,y,w){
  const a=roster[f.id]
- const index=f.cast?3:f.hurt||!f.hp?2:f.attack?1:0
- oval(x,y,w*.52,w*.61,'#140f21')
- c.drawImage(a.faces[index].sprite,x-w/2,y-w*.59,w,w*1.18)
+ const index=f.hurt||!f.hp?2:f.cast?3:f.attack||f.jump?1:0
+ const step=f.moving?sin(f.walk):0
+ const tilt=f.hurt?-.36:f.attack?.21:f.jump?-.13:step*.09
+ const talk=f.cast?abs(sin(time*17)):f.hurt||f.attack?1:abs(step)*.36
+ c.save()
+ c.translate(x+step*3,y-abs(step)*5)
+ c.rotate(tilt)
+ oval(0,0,w*.54,w*.63,'#140f21')
+ oval(0,0,w*.52,w*.61,'#fff2d6')
+ const face=a.faces[index].sprite
+ // Mandíbula de papel articulada, con el recorte original encima.
+ const cut=105,scale=w*1.18/152
+ const gap=talk*w*.055
+ if(gap)oval(0,w*.23,w*.29,gap,'#441c29')
+ c.drawImage(face,0,cut,128,152-cut,-w/2,(cut-76)*scale+gap,w,(152-cut)*scale)
+ c.drawImage(face,0,0,128,cut,-w/2,-w*.59,w,cut*scale+.6)
+ c.restore()
 }
 function showRoster(next){
  slot=next
  $('#picker').hidden=false
  for(const [i,b] of [...document.querySelectorAll('#grid button')].entries()){
   b.classList.toggle('chosen',i===picks[slot])
-  b.disabled=i===picks[1-slot]
+  b.disabled=next===1&&i===picks[0]
  }
- $('#who').textContent=slot?'ELIGE RIVAL · CPU':'ELIGE TU PERSONAJE'
+ $('#who').textContent=slot?'ELIGE RIVAL · CPU':(mode==='waves'?'OLEADAS':'1 VS CPU')+' · ELIGE TU PERSONAJE'
 }
 function refreshPicks(){
  picks.forEach((id,i)=>{
@@ -74,13 +90,20 @@ function initRoster(){
    b.append(s)
   }
   b.onclick=()=>{
+   if(slot===0&&i===picks[1])picks[1]=picks[0]
    picks[slot]=i
    refreshPicks()
+   if(choosing&&mode==='duel'&&slot===0)return showRoster(1)
    $('#picker').hidden=true
+   if(choosing)setupFight()
   }
   $('#grid').append(b)
  })
- $('#closePicker').onclick=()=>$('#picker').hidden=true
+ $('#closePicker').onclick=()=>{
+  if(choosing&&slot===1)return showRoster(0)
+  if(choosing)return home()
+  $('#picker').hidden=true
+ }
  $('#swap').onclick=()=>{picks.reverse();refreshPicks()}
  refreshPicks()
 }
