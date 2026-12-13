@@ -14,7 +14,7 @@ Usa el motor de MATHERHAPERS (física, golpes, IA, controles y menús) con escen
 
 ## Clasificación
 - Solo se guardan las partidas de **Oleadas**. El 1 vs CPU no guarda resultados online.
-- Sin configurar Firebase, la tabla es **local** (este navegador). Con Firebase (`js/online.js`), es **mundial**: todos los jugadores ven la misma tabla.
+- La tabla es **mundial** (Firebase, proyecto `the-legacy-ranking`, configurado en `js/online.js` y reglas en `docs/firestore.rules`): todos los jugadores ven la misma tabla. Sin conexión se guarda en el propio navegador.
 - Reglas de seguridad de la base de datos: [docs/firestore.rules](docs/firestore.rules).
 
 ## Caras

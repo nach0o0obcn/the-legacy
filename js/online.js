@@ -6,7 +6,7 @@
 // ============================================================
 'use strict';
 
-const ONLINE = { projectId: '', apiKey: '' };
+const ONLINE = { projectId: 'the-legacy-ranking', apiKey: 'AIzaSyBuoHvYYmPUA0a_lIjX6rH6Ei4Y4Z7mYQg' };
 const Online = {
   get ready() { return !!(ONLINE.projectId && ONLINE.apiKey); },
   base() { return 'https://firestore.googleapis.com/v1/projects/' + ONLINE.projectId + '/databases/(default)/documents'; },
@@ -26,7 +26,7 @@ const Online = {
   },
 
   async load() {
-    const query = { structuredQuery: { from: [{ collectionId: 'waves' }], orderBy: [{ field: { fieldPath: 'wave' }, direction: 'DESCENDING' }], limit: 300 } };
+    const query = { structuredQuery: { from: [{ collectionId: 'waves' }], orderBy: [{ field: { fieldPath: 'wave' }, direction: 'DESCENDING' }], limit: 100 } };
     const res = await fetch(this.base() + ':runQuery?key=' + ONLINE.apiKey, {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(query),
     });

@@ -1,5 +1,10 @@
 # Historial de versiones
 
+## v0.7.1 — Clasificación mundial (2026-12-13)
+- La clasificación de OLEADAS ya es mundial: todos ven la misma tabla (Firebase Firestore, plan gratuito Spark, datos en Europa).
+- Reglas de seguridad: cualquiera puede ver y añadir marcas válidas; nadie puede editarlas ni borrarlas, y se rechazan marcas imposibles.
+- Si no hay conexión, la marca se guarda en el propio navegador como antes. El 1 vs CPU no guarda nada online.
+
 ## v0.7.0 — Caras recortadas y Cucumber Attack (2026-12-13)
 - Caras nuevas a 512 px recortadas por el contorno real de la cabeza (pelo incluido), sin círculo ni óvalo, con más nitidez y color; ojos y boca recolocados para parpadear y hablar.
 - Wessel tiene un ataque secreto nuevo: CUCUMBER ATTACK. Lanza zanahorias, tomates, pepinos y brócoli y remata con un pepino gigante que derriba (unos 34 de daño en total).

@@ -1,6 +1,6 @@
 // Service worker: guarda el juego para jugar sin conexión.
 // Al publicar una versión nueva, cambia CACHE para que todos la reciban.
-const CACHE = 'legacy-v0.7.0';
+const CACHE = 'legacy-v0.7.1';
 const FILES = [
   './', 'index.html', 'css/style.css', 'manifest.json', 'assets/interfaz/icon.png',
   'js/config.js', 'js/input.js', 'js/audio.js', 'js/music.js', 'js/fx.js', 'js/render.js',

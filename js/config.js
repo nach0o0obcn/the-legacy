@@ -6,7 +6,7 @@
 
 const GAME = {
   name: 'THE LEGACY',
-  version: '0.7.0',
+  version: '0.7.1',
   W: 480,            // coordenadas lógicas del mundo
   H: 270,
   VH: 270,           // alto visible (en móviles alargados se recorta cielo para llenar la pantalla)
