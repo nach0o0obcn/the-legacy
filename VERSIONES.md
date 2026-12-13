@@ -1,5 +1,15 @@
 # Historial de versiones
 
+## v0.6.0 — Motor de MATHERHAPERS (2026-12-13)
+- Jugabilidad igual que MATHERHAPERS: física, puñetazo, patada, agacharse, bloqueo, parry, contraataques, golpe propio (hacia el rival + puño), bola especial ★ y modo súper tras 4 golpes seguidos.
+- Avatares estilo recortable: cabeza grande con la foto y cuerpo de dibujo, con 4 gestos por luchador (reposo, ataque, apartarse y victoria), parpadeo y boca que se abre.
+- Controles móviles iguales: joystick a la izquierda y botones P, K y ★ a la derecha. Sin zoom por doble toque ni pellizco.
+- Selección de luchador como MATHERHAPERS: cuadrícula de caras, ficha con estadísticas, golpe propio, ataque secreto y ropa (CALLE / TRAJE).
+- Se mantienen los 7 escenarios de Ámsterdam y sus animaciones; las palomas de Dam Square quitan 7 de vida (salta para esquivarlas).
+- Nueve ataques secretos nuevos: escupitajo de Nacho, patada de puntas de Mich, Milk Blast de Anais, Dad Mode de Wessel (rival a media velocidad 5 s), solo de rock de Paul, onda de viola de Anastasia, Dino Luuk, mirada de ángel de Emma y tacos de Vic.
+- Oleadas sin fin con jefe cada 5. Clasificación de Oleadas preparada para ser mundial (Firebase); el 1 vs CPU no guarda nada online.
+- Caras recortadas en img/caras/ (sin fotos completas) e imagen para compartir por WhatsApp.
+
 ## v0.5.0 — Combates a dos victorias (2026-12-13)
 - Menú centrado en inglés con cinco dificultades, modo PC o móvil y control de música.
 - Selección de rival o sorteo. Dos asaltos ganados por combate, con repetición de empates.

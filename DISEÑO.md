@@ -13,7 +13,13 @@ De Wallen tiene público frente al canal. En Dam Square aparecen bandadas aleato
 En el Barrio Judío se representa una persecución durante la ocupación nazi. En la guardería el público llora durante el combate. Los figurantes quedan fuera de las colisiones.
 Los pétalos, las hojas y las luces animan los tulipanes, The Ghetto y el supermercado.
 
-## Implementación
+## Implementación (v0.6.0)
+Desde la v0.6.0 el juego usa el motor de MATHERHAPERS: mundo lógico de 480 x 270 a 60 fps, estados de luchador (idle, walk, crouch, jump, attack, hitstun, blockstun, down, ko, super), parry, contraataques, IA por niveles, oleadas sin fin y música procedural.
+Los fondos de The Legacy se siguen dibujando en su espacio de 1120 x 630 y se escalan (js/stages.js). El suelo coincide.
+Las caras son recortes de 256 px con transparencia y un rig (ojos, boca, barbilla) para parpadear y abrir la boca.
+Los ataques secretos están en js/supers.js. El modo súper se activa con 4 golpes seguidos sin recibir daño.
+
+## Implementación anterior (hasta v0.5.0)
 Canvas 2D y Web Audio. El selector recuerda el último escenario y el ajuste de sonido.
 js/worlds.js contiene los fondos y sus eventos. js/game.js gestiona el combate y dibuja los cuerpos en drawFighter.
 js/avatars.js recorta cuatro expresiones de cada personaje con Canvas. Los originales de Mundos y Personajes quedan fuera de Git.

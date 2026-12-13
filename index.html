@@ -1,42 +1,220 @@
-<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#110f17">
-<title>The Legacy · Amsterdam</title>
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/game.css">
-<main>
-<canvas width="1120" height="630" aria-label="Escenario de lucha"></canvas>
-<header hidden><button id="back">‹ Menu</button><button id="sound">Music</button></header>
-<button id="full" aria-label="Fullscreen">⛶</button>
-<div id="home">
-<small>AMSTERDAM &nbsp; / &nbsp; ARCADE</small>
-<strong>THE <em>LEGACY</em></strong>
-<button id="duel">PLAY VS CPU</button>
-<button id="waves">WAVES</button>
-<div class="pair"><button id="ranking">Leaderboard</button><button id="help">Controls</button></div>
-<label>Difficulty<select id="difficulty"><option>Pussy</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Hardcore!</option></select></label>
-<div class="pair"><button id="device"></button><button id="music"></button></div>
-</div>
-<div id="guide" hidden>
-<div class="bar">CONTROLS<button id="closeGuide">Back</button></div>
-<dl><dt>Move / Jump</dt><dd>← → / ↑</dd><dt>Punch / Kick</dt><dd>Z / X</dd><dt>Guard</dt><dd>Hold ↓</dd><dt>Special</dt><dd>C</dd></dl>
-<p>Land 5 hits in a row to charge your special. A miss or taking damage breaks the streak. A full charge stays until used.</p>
-<p>Win two rounds to take the match. In Waves, beat all eight opponents. Jump to dodge pigeons at Dam Square.</p>
-<p>On mobile, use the on-screen buttons. Turn your phone sideways for a wider view.</p>
-</div>
-<div id="picker" hidden><div id="pickHead"><strong id="who"></strong><button id="closePicker">Back</button></div><div id="grid"></div>
-<div id="stageBar"><label>Arena <select id="arena"></select></label><span id="hint"></span></div></div>
-<aside hidden><small id="round"></small><h2></h2><div id="stats"></div>
-<form id="record"><input aria-label="Your name" placeholder="Your name" required maxlength="20" autocomplete="off"><button>Save score</button></form>
-<div><button id="again">Rematch</button> <button id="exit">Main menu</button></div></aside>
-<div id="board" hidden>
-<div class="bar"><strong>LOCAL LEADERBOARD</strong><button id="return">Main menu</button></div>
-<div id="filters"><button id="duelScores">1 vs CPU</button> <button id="waveScores">Waves</button></div>
-<div id="scroll"><table><thead><tr><th>#</th><th>Name</th><th>Fighter</th><th>Difficulty</th><th>Progress</th><th>Hits dealt</th><th>Taken</th><th>Specials</th></tr></thead><tbody></tbody></table><div id="empty">No scores on this device yet.</div></div>
-</div>
-<div id="touch" hidden><button data-key="ArrowLeft">◀</button><button data-key="ArrowRight">▶</button><button data-key="ArrowUp">▲</button><button data-key="ArrowDown">Guard</button><button data-key="KeyZ">Punch</button><button data-key="KeyX">Kick</button><button data-key="KeyC">Special</button></div>
-</main>
-<script src="js/worlds.js"></script><script src="js/avatars.js"></script><script src="js/specials.js"></script><script src="js/modes.js"></script><script src="js/art.js"></script><script src="js/game.js"></script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>THE LEGACY</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#110f17">
+  <meta name="description" content="Lucha arcade en Ámsterdam con nuestras caras. Gratis, en el móvil y en el PC.">
+  <!-- Vista previa al compartir el enlace (WhatsApp, Telegram, redes) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Legacy">
+  <meta property="og:title" content="THE LEGACY · Lucha arcade en Ámsterdam">
+  <meta property="og:description" content="Gratis, en el móvil y en el PC. Toca para jugar.">
+  <meta property="og:url" content="https://nach0o0obcn.github.io/the-legacy/">
+  <meta property="og:image" content="https://nach0o0obcn.github.io/the-legacy/assets/interfaz/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://nach0o0obcn.github.io/the-legacy/assets/interfaz/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Legacy: los 9 luchadores">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="The Legacy">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/interfaz/icon.png">
+  <link rel="apple-touch-icon" href="assets/interfaz/icon.png">
+  <link rel="stylesheet" href="css/style.css?v=0.6.0">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" width="480" height="270"></canvas>
+
+    <!-- Controles táctiles -->
+    <div id="touch-controls">
+      <div id="dpad"><div id="dpad-knob"></div></div>
+      <div id="tbtns">
+        <div class="tbtn" data-btn="special" id="tb-special">★</div>
+        <div class="tbtn" data-btn="kick" id="tb-kick">K</div>
+        <div class="tbtn" data-btn="punch" id="tb-punch">P</div>
+      </div>
+      <button id="btn-pause" aria-label="Pausa">❚❚</button>
+    </div>
+
+    <!-- 1. Elegir modo -->
+    <section id="scr-mode" class="screen">
+      <div class="logo small" data-name></div>
+      <h2>¿Cómo vas a jugar?</h2>
+      <div class="mode-pick">
+        <button class="big-choice" data-mode="mobile"><span class="ico">📱</span>JUGAR EN MÓVIL<small>Botones en pantalla</small></button>
+        <button class="big-choice" data-mode="pc"><span class="ico">🖥️</span>JUGAR EN PC<small>Teclado o mando</small></button>
+      </div>
+    </section>
+
+    <!-- 2. Menú principal -->
+    <section id="scr-title" class="screen">
+      <div class="logo" data-name></div>
+      <div class="subtitle">AMSTERDAM · ARCADE</div>
+      <nav class="menu">
+        <button id="m-play" class="primary">⚔ JUGAR VS CPU</button>
+        <button id="m-waves">OLEADAS</button>
+        <div class="wave-buttons"><button id="m-ranks">CLASIFICACIÓN</button><button id="m-controls">CONTROLES</button></div>
+        <button id="m-diff">DIFICULTAD: <b id="diff-label">NORMAL</b></button>
+        <button id="m-mode">MODO: <b id="mode-label">PC</b></button>
+        <button id="m-music">MÚSICA: <b id="music-label">SÍ</b></button>
+      </nav>
+      <div class="foot" id="version"></div>
+    </section>
+
+    <section id="scr-waves" class="screen">
+      <div class="waves-panel">
+        <div class="waves-intro">
+          <h2>OLEADAS</h2>
+          <p>Elige a tu luchador y derrota a los 8 rivales. Si los vences a todos, empieza otra vuelta más difícil.</p>
+          <div class="waves-path" aria-label="Un jefe cada cinco oleadas"><span>1</span><span>2</span><span>3</span><span>4</span><strong>5 · JEFE</strong></div>
+          <p>Recuperas toda la vida al ganar. Al perder, escribe tu nombre para registrar tu marca.</p>
+        </div>
+        <div class="waves-side">
+          <div class="waves-best"><small>RÉCORD EN ESTE NAVEGADOR</small><div id="waves-record"></div><div id="waves-player"></div></div>
+          <button id="waves-start" class="primary">ELEGIR LUCHADOR</button>
+          <button id="waves-ranks">TABLA DE POSICIONES</button>
+          <button id="waves-back">MENÚ PRINCIPAL</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="scr-rank" class="screen">
+      <div class="rank-heading"><h2>TABLA DE POSICIONES</h2><span id="rank-where">OLEADAS · ESTE NAVEGADOR</span></div>
+      <div id="run-summary" hidden>
+        <div id="run-score"></div>
+        <form id="rank-form">
+          <input id="rank-name" aria-label="Tu nombre" placeholder="Escribe tu nombre" enterkeyhint="done" maxlength="16" autocomplete="off" required>
+          <button type="submit" class="primary">GUARDAR</button>
+        </form>
+      </div>
+      <div id="rank-status" role="status"></div>
+      <div class="rank-scroll">
+        <table id="rank-table">
+          <thead><tr><th>#</th><th>NOMBRE</th><th>LUCHADOR</th><th>OLEADA</th><th>DADOS</th><th>ESPECIALES</th><th>RECIBIDOS</th></tr></thead>
+          <tbody id="rank-list"></tbody>
+        </table>
+      </div>
+      <div class="rank-note">Los especiales son impactos de ★ o L incluidos en los golpes dados.</div>
+      <nav class="menu row"><button id="rank-play" class="primary">JUGAR OLEADAS</button><button id="rank-waves">OLEADAS</button><button id="rank-menu">MENÚ</button></nav>
+    </section>
+
+    <!-- 3. Selección de personaje -->
+    <section id="scr-select" class="screen">
+      <div class="sel-head">
+        <button class="back" id="sel-back">◀</button>
+        <h2 id="sel-title">ELIGE TU LUCHADOR</h2>
+      </div>
+      <div class="sel-body">
+        <div class="roster"><div id="grid"></div>
+          <div id="wave-rules" hidden>Un asalto por rival · Vida completa en cada oleada · Jefe cada 5</div>
+        </div>
+        <div id="preview">
+          <canvas id="pv-canvas" width="300" height="300"></canvas>
+          <div id="pv-name"></div>
+          <div id="pv-desc"></div>
+          <div id="pv-stats"></div>
+          <div id="pv-move"></div>
+          <div id="pv-special"></div>
+          <div id="pv-outfits"><span>ROPA</span><button data-o="0">TRAJE</button><button data-o="1">CALLE</button></div>
+          <button id="sel-ok" class="primary">CONFIRMAR</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3b. Mundos -->
+    <section id="scr-stage" class="screen">
+      <div class="sel-head">
+        <button class="back" id="stage-back">◀</button>
+        <h2>ELIGE MUNDO</h2>
+        <button id="stage-random" class="back">🎲</button>
+      </div>
+      <div id="stage-grid"></div>
+      <div class="stage-foot"><span id="stage-info"></span><button id="stage-ok" class="primary">¡A LUCHAR!</button></div>
+    </section>
+
+    <!-- 4. VS -->
+    <section id="scr-vs" class="screen">
+      <div class="vs-side left"><canvas id="vs1" width="400" height="500"></canvas><div class="vs-name" id="vs1-name"></div></div>
+      <div class="vs-mid">VS</div>
+      <div class="vs-side right"><canvas id="vs2" width="400" height="500"></canvas><div class="vs-name" id="vs2-name"></div></div>
+      <div id="vs-stage"></div>
+    </section>
+
+    <!-- 5. Resultado -->
+    <section id="scr-result" class="screen">
+      <h1 id="res-title">¡VICTORIA!</h1>
+      <canvas id="res-canvas" width="350" height="425"></canvas>
+      <div id="res-sub"></div>
+      <div id="res-unlock"></div>
+      <nav class="menu row">
+        <button id="r-again" class="primary">REVANCHA</button>
+        <button id="r-select">CAMBIAR LUCHADORES</button>
+        <button id="r-menu">MENÚ</button>
+      </nav>
+    </section>
+
+    <!-- 6. Controles -->
+    <section id="scr-controls" class="screen">
+      <h2>CONTROLES</h2>
+      <div class="ctl-cols">
+        <div class="ctl" id="ctl-pc">
+          <h3>🖥️ PC</h3>
+          <p><kbd>A</kbd><kbd>D</kbd> o <kbd>←</kbd><kbd>→</kbd> moverse</p>
+          <p><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>Espacio</kbd> saltar</p>
+          <p><kbd>S</kbd> / <kbd>↓</kbd> agacharse</p>
+          <p><kbd>J</kbd> puñetazo · <kbd>K</kbd> patada · <kbd>L</kbd> especial / ataque secreto</p>
+          <p>Hacia el rival + <kbd>J</kbd> o botón de puño del mando para el golpe propio</p>
+          <p><kbd>Esc</kbd> pausa · <kbd>Q</kbd>/<kbd>E</kbd> cambiar ropa en la selección · También vale un mando</p>
+        </div>
+        <div class="ctl" id="ctl-mobile">
+          <h3>📱 MÓVIL</h3>
+          <p>Cruceta izquierda: moverse, saltar (arriba) y agacharse (abajo)</p>
+          <p><b class="chip p">P</b> puñetazo · <b class="chip k">K</b> patada · <b class="chip s">★</b> especial</p>
+          <p>Hacia el rival + <b class="chip p">P</b> para el golpe propio · Juega en horizontal</p>
+        </div>
+      </div>
+      <div class="tips">
+        <b>Trucos:</b> mantén <b>hacia atrás</b> para bloquear (agachado bloqueas las patadas bajas; de pie, los ataques en el aire) ·
+        la <b>patada agachado</b> tumba al rival · los especiales chocan entre sí<br>
+        <b>Modo súper:</b> da <b>4 golpes seguidos sin recibir daño</b> y te transformas. Entonces pulsa <b>★ / L</b> para el <b>ataque secreto</b>.<br>
+        <b>Parry:</b> toca <b>hacia delante</b> justo antes de que te pegue (o <b>abajo</b> si es un golpe bajo): anulas el golpe, no te quita vida y sumas un punto de racha. Pegar al rival mientras arranca su ataque es un <b>¡CONTRA!</b> y hace más daño.
+      </div>
+      <nav class="menu"><button id="c-back" class="primary">VOLVER</button></nav>
+    </section>
+
+    <!-- Pausa -->
+    <section id="scr-pause" class="screen overlay">
+      <h2>PAUSA</h2>
+      <nav class="menu">
+        <button id="p-resume" class="primary">CONTINUAR</button>
+        <button id="p-restart">REINICIAR COMBATE</button>
+        <button id="p-music">MÚSICA: <b id="music-label2">SÍ</b></button>
+        <button id="p-quit">SALIR AL MENÚ</button>
+      </nav>
+    </section>
+
+    <div id="rotate"><div class="phone">📱</div>Gira el móvil para jugar</div>
+  </div>
+
+  <script src="js/config.js?v=0.6.0"></script>
+  <script src="js/input.js?v=0.6.0"></script>
+  <script src="js/audio.js?v=0.6.0"></script>
+  <script src="js/music.js?v=0.6.0"></script>
+  <script src="js/fx.js?v=0.6.0"></script>
+  <script src="js/render.js?v=0.6.0"></script>
+  <script src="js/fighter.js?v=0.6.0"></script>
+  <script src="js/ai.js?v=0.6.0"></script>
+  <script src="js/supers.js?v=0.6.0"></script>
+  <script src="js/stages.js?v=0.6.0"></script>
+  <script src="js/game.js?v=0.6.0"></script>
+  <script src="js/online.js?v=0.6.0"></script>
+  <script src="js/ui.js?v=0.6.0"></script>
+</body>
 </html>

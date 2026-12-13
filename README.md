@@ -1,18 +1,26 @@
 # The Legacy
 
-Nuevo videojuego web, sucesor espiritual de MATHERHAPERS, con nombre, temática,
-personajes y mecánicas propios.
+Juego de lucha arcade 2D en Ámsterdam con nuestras caras. Gratis, en el móvil y en el PC, desde el navegador.
+Usa el motor de MATHERHAPERS (física, golpes, IA, controles y menús) con escenarios, luchadores y ataques propios.
 
-Demo local v0.5.0. Abre The-Legacy-Caras.html con doble clic para jugar con los retratos integrados. Contiene recortes personales. Mantén este archivo privado hasta obtener permiso para distribuirlo.
-También puedes abrir index.html para jugar desde el proyecto. Elige Play vs CPU o Waves. Si quieres elegir escenario, usa Arena antes de seleccionar al rival. Random sortea un personaje. Gana dos asaltos para vencer.
-En Oleadas tendrás ocho rivales diferentes. Al finalizar puedes guardar tu nombre y consultar Leaderboard en el mismo navegador y archivo.
-Encadena cinco golpes sin fallar ni recibir daño. Cuando se iluminen los cinco segmentos, pulsa C o Especial. La carga completa se conserva hasta usarla.
-The-Legacy-WhatsApp.html reúne el juego con máscaras de colores en un solo archivo. Ábrelo en el navegador.
-El index.html de desarrollo requiere las fotos originales de Personajes. No se incluyen en Git. No publiques la carpeta local.
-Usa las flechas para moverte y saltar, Z para golpear y X para dar una patada.
-Mantén ↓ para bloquear ataques básicos. Mode permite elegir PC o Mobile. Music controla la música.
-La caché sin conexión requiere HTTPS o localhost. La demo también funciona como archivo local.
-Para probar con Playwright instalado y Microsoft Edge ejecuta `node tools/tests/game.cjs`, `node tools/tests/avatars.cjs` y `node tools/tests/waves.cjs`.
+**Versión:** 0.6.0 · **Enlace:** https://nach0o0obcn.github.io/the-legacy/ (cuando esté publicado)
+
+## Cómo se juega
+- **PC:** ← → / A D moverse · ↑ / W / Espacio saltar · ↓ / S agacharse · J / Z puñetazo · K / X patada · L / C especial. Esc pausa.
+- **Móvil:** joystick a la izquierda; P (puñetazo), K (patada) y ★ (especial) a la derecha. Juega en horizontal.
+- Mantén **hacia atrás** para bloquear. **Hacia el rival + puñetazo** = golpe propio.
+- **4 golpes seguidos** sin recibir daño = modo súper; entonces ★ / L lanza el **ataque secreto**.
+- **Oleadas:** rivales sin fin, jefe cada 5. Al perder, guarda tu nombre en la clasificación.
+
+## Clasificación
+- Solo se guardan las partidas de **Oleadas**. El 1 vs CPU no guarda resultados online.
+- Sin configurar Firebase, la tabla es **local** (este navegador). Con Firebase (`js/online.js`), es **mundial**: todos los jugadores ven la misma tabla.
+- Reglas de seguridad de la base de datos: [docs/firestore.rules](docs/firestore.rules).
+
+## Caras
+- Las fotos originales están en `Personajes/` y **no se suben a GitHub** (.gitignore).
+- `tools/crop-faces.ps1` genera los recortes de cabeza en `img/caras/` (solo la cara, sin fondo).
+- La posición de ojos y boca de cada cara está en `FACE_RIG` de `js/config.js`.
 
 ## Documentos
 - [docs/PROMPT-MAESTRO.md](docs/PROMPT-MAESTRO.md) — reglas de trabajo del proyecto.
@@ -21,10 +29,16 @@ Para probar con Playwright instalado y Microsoft Edge ejecuta `node tools/tests/
 
 ## Estructura
 ```
-index.html, manifest.json, sw.js   entrada y caché
-css/  js/                          código
-assets/                            gráficos, música, sonidos...
-originales-privados/               fotos originales — NUNCA se suben a GitHub
-tools/tests/                       pruebas automatizadas
-docs/                              documentación
+index.html, manifest.json, sw.js   entrada y caché sin conexión
+css/style.css                      estilos y controles táctiles
+js/config.js                       luchadores, mundos, rig de caras, frases
+js/fighter.js  js/ai.js            física, golpes y CPU
+js/supers.js                       ataques secretos
+js/stages.js                       escenarios de Ámsterdam y palomas de Dam Square
+js/render.js  js/fx.js             dibujo de luchadores, luz y efectos
+js/music.js  js/audio.js           música electrónica y sonidos
+js/game.js  js/ui.js  js/input.js  combate, menús y controles
+js/online.js                       clasificación mundial (Firebase)
+img/caras/                         recortes de caras publicables
+assets/escenarios/                 fondos
 ```
