@@ -1,6 +1,8 @@
 # Fotos y material original privado: nunca se publican
 originales-privados/*
 !originales-privados/.gitkeep
+/Personajes/
+/Mundos/
 
 # Sistema / editores
 Thumbs.db

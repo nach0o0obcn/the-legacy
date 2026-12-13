@@ -1,0 +1,46 @@
+*{box-sizing:border-box;touch-action:manipulation}
+body{margin:0;background:#090810;color:white;font: bold 16px Arial,sans-serif;display:grid;place-items:center;height:100dvh;user-select:none;overflow:hidden}
+main{width:min(100vw,177.77dvh);aspect-ratio:16/9;position:relative;container-type:inline-size}
+canvas{width:100%;display:block}
+header,footer,nav,#touch{display:flex;align-items:center;gap:1cqw}
+header{position:absolute;inset:0 0 auto;padding:1.5cqw 3cqw;background:linear-gradient(#090810ee,transparent);z-index:2}
+b,h1,h2,#start{font:italic bold 2.5cqw Impact,Arial,sans-serif;letter-spacing:.04em;text-shadow:0 .12em #180d21}
+b{margin-right:auto}em,small{color:#ffdc54}
+button{color:white;background:#100e1ded;border:1px solid #ffffff66;padding:.7em 1em;font:bold 1.3cqw Arial;cursor:pointer;border-radius:.35em}
+button:hover,button:active{background:#a02447}
+section{position:absolute;inset:auto 0 0;padding:9cqw 5cqw 3cqw;background:linear-gradient(transparent,#090810db 31%,#090810 98%)}
+small{font:900 1.2cqw monospace;letter-spacing:.15em}
+h1,h2{font-size:5.1cqw;text-transform:uppercase;margin:.05em 0;word-spacing:.1em}
+p,footer{font-size:1.45cqw;line-height:1.5;color:#eee;margin:.35em 0 1.3em}
+nav button{flex:1;aspect-ratio:1.65;background-size:cover!important;background-position:center!important;border:2px solid #ffffff55;display:flex;align-items:end;padding:0;overflow:hidden}
+nav button span{background:#100e1d;padding:.25em .5em}
+nav button[aria-pressed=true],nav button:hover{border-color:#ffdc54;transform:translateY(-.45cqw)}
+nav button[aria-pressed=true] span,#start{background:#ffdc54;color:#140e19}
+footer{margin:1.6cqw 0 0;gap:2cqw}
+#start{font-size:2.1cqw;letter-spacing:0;padding:.6em 2em;text-shadow:none;transform:skew(-6deg);border:0;box-shadow:0 .4cqw #d36d24}
+#start:hover{background:white}
+aside{position:absolute;inset:0;background:#09081099;display:grid;place-content:center;gap:1em;text-align:center;z-index:3}
+aside button{font-size:2cqw}
+#touch{position:absolute;bottom:1%;width:100%;padding:0 2%;pointer-events:none}
+#touch button{pointer-events:auto;touch-action:none;font-size:max(12px,1.8cqw);min-height:44px;min-width:44px;opacity:.82}
+#touch button:nth-child(4){margin-left:auto;background:#175b85}
+#touch button:last-child{background:#a02447}
+[hidden]{display:none!important}
+@media(pointer:fine){#touch{display:none}}
+@media(orientation:portrait){
+main{margin-top:-18vh}
+main:has(section:not([hidden])){margin-top:0;align-self:start;top:max(14vw,calc(50dvh - 60vw))}
+header{top:-13vw}header button,button{font-size:3vw}b{font-size:5vw}
+section{top:80%;bottom:auto;padding-top:10vw}
+small,p,footer{font-size:3vw}h1{font-size:8vw}#start,aside button{font-size:4vw}
+nav{flex-wrap:wrap}nav button{flex:0 0 21vw}
+#touch{bottom:-17vw;display:flex}
+}
+@media(orientation:portrait) and (min-aspect-ratio: 3/4){
+main:has(section:not([hidden])){width:74dvh;top:11dvh}
+main:has(section:not([hidden])) header{top:-10dvh}
+main:has(section:not([hidden])) nav button{flex-basis:16dvh}
+main:has(section:not([hidden])) section{padding-top:7dvh}
+main:has(section:not([hidden])) :is(small,p,footer,button){font-size:2dvh}
+main:has(section:not([hidden])) h1{font-size:5dvh}
+}

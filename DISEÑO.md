@@ -1,15 +1,14 @@
 # Documento de diseño
 
-> Pendiente: se completará cuando se describa el nombre, la temática, los personajes y las mecánicas.
+The Legacy es un juego de lucha arcade 2D ambientado en Ámsterdam.
+La demo enfrenta al jugador con la CPU durante 60 segundos. Gana quien deja al rival sin vida o conserva más vida al acabar el tiempo.
 
-## Concepto
-## Género y mecánicas
-## Personajes
-## Mundos y escenarios
-## Inteligencia artificial
-## Música y sonido
-## Menús
-## Progreso, guardado y clasificación
-## Controles (PC / móvil / mando)
-## Tecnología y arquitectura
-## Hoja de ruta
+## Escenarios
+De Wallen tiene público frente al canal. En Dam Square aparecen bandadas aleatorias con un aviso de 1,1 segundos. Cada pasada puede quitar 7 puntos a cada luchador y se esquiva saltando.
+En el Barrio Judío se representa una persecución durante la ocupación nazi. En la guardería el público llora durante el combate. Los figurantes quedan fuera de las colisiones.
+Los pétalos, las hojas y las luces animan los tulipanes, The Ghetto y el supermercado.
+
+## Implementación
+Canvas 2D y Web Audio. El selector recuerda el último escenario y el ajuste de sonido.
+js/worlds.js contiene los fondos y sus eventos. js/game.js gestiona el combate y dibuja los luchadores provisionales en drawFighter.
+Los avatares se incorporarán en la siguiente fase. Las carpetas de referencias Mundos y Personajes quedan fuera de Git.
