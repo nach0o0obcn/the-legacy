@@ -1,5 +1,10 @@
 # Historial de versiones
 
+## v0.8.0 — Juego en inglés (2026-12-13)
+- Todo el juego en inglés: menús, controles, clasificación, selección de luchador, golpes propios, ataques secretos, escenarios, frases de los luchadores y textos del combate.
+- Vista previa al compartir el enlace también en inglés.
+- La documentación del proyecto sigue en español.
+
 ## v0.7.1 — Clasificación mundial (2026-12-13)
 - La clasificación de OLEADAS ya es mundial: todos ven la misma tabla (Firebase Firestore, plan gratuito Spark, datos en Europa).
 - Reglas de seguridad: cualquiera puede ver y añadir marcas válidas; nadie puede editarlas ni borrarlas, y se rechazan marcas imposibles.

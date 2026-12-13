@@ -119,9 +119,9 @@ const Game = {
     f.powered = true; f.powerTimer = GAME.POWER_TIME; f.meter = GAME.METER_MAX;
     const d = f.def;
     let text;
-    if (d.alter && d.alter.twin) text = '¡APARECEN ' + d.alter.name + '!';
-    else if (d.alter) text = `¡${d.name} SE CONVIERTE EN ${d.alter.name}!`;
-    else text = `¡${d.name} MODO SÚPER!`;
+    if (d.alter && d.alter.twin) text = 'HERE COME ' + d.alter.name + '!';
+    else if (d.alter) text = `${d.name} TURNS INTO ${d.alter.name}!`;
+    else text = `${d.name} SUPER MODE!`;
     this.cine = { type: 'transform', f, t: 0, dur: 90, text };
     Sfx.special(); Sfx.bell();
   },
@@ -187,7 +187,7 @@ const Game = {
     if (res === 'parry') {
       att.hitstop = 18; def.hitstop = 8;
       this.spark(x, y, 'parry', -dir);
-      this.popup('¡PARRY!', def.x, def.y - 100, '#7fdcff');
+      this.popup('PARRY!', def.x, def.y - 100, '#7fdcff');
       Sfx.parry(); this.flash = 3;
       if (!def.powered) { def.meter = Math.min(GAME.METER_MAX, def.meter + 1); if (def.meter >= GAME.METER_MAX) this.pendingTransform = def; }
       return true;
@@ -204,7 +204,7 @@ const Game = {
       this.spark(x, y, a.isSuper ? 'super' : a.strong ? 'heavy' : 'light', dir);
       this.burst(x, y, a.strong ? '#ffb000' : '#fff2a0', a.strong ? 8 : 4, false);
       if (a.strong && !a.isSuper && def.hp > 0 && !def.talk && !att.speech && Math.random() < 0.3) def.say(pickLine('hurt', this.clock), 35);
-      if (def.counter && !a.isSuper) { this.popup('¡CONTRA!', def.x, def.y - 100, '#ff5a3d'); def.counter = false; }
+      if (def.counter && !a.isSuper) { this.popup('COUNTER!', def.x, def.y - 100, '#ff5a3d'); def.counter = false; }
       if (def.state === 'down' || def.state === 'ko') this.dust(def.x, 6);
       this.shake = Math.max(this.shake, a.strong ? 6 : 3);
       if (a.strong || a.isSuper) this.hype = Math.max(this.hype, 40);
@@ -377,7 +377,7 @@ const Game = {
         if (koA || koB || this.timer <= 0) {
           this.phase = 'ko'; this.phaseT = 0;
           if (koA || koB) { this.koText = 'K.O.'; this.slow = 50; this.hype = 120; Sfx.ko(); this.shake = 10; }
-          else { this.koText = '¡TIEMPO!'; Sfx.bell(); }
+          else { this.koText = 'TIME!'; Sfx.bell(); }
           let w = null;
           if (koA && !koB) w = B; else if (koB && !koA) w = A;
           else if (!koA && !koB) w = A.hp / A.maxHp > B.hp / B.maxHp ? A : B.hp / B.maxHp > A.hp / A.maxHp ? B : null;
@@ -515,18 +515,18 @@ const Game = {
     drawHUD(ctx, this);
     if (this.run) {
       const boss = this.run.wave % GAME.WAVE_BOSS === 0;
-      outlinedText(ctx, (boss ? 'JEFE ' : 'OLEADA ') + this.run.wave, 240, 40, 8, boss ? '#ff9251' : '#79f4ff', '#080617', 'center', 2);
+      outlinedText(ctx, (boss ? 'BOSS ' : 'WAVE ') + this.run.wave, 240, 40, 8, boss ? '#ff9251' : '#79f4ff', '#080617', 'center', 2);
     }
     if (this.flash > 0) { ctx.fillStyle = `rgba(255,255,255,${this.flash / 10})`; ctx.fillRect(0, 0, GAME.W, GAME.VH); }
     if (this.phase === 'intro') {
-      if (this.phaseT < 65) drawBanner(ctx, this.run ? 'OLEADA ' + this.run.wave : `RONDA ${this.round}`, this.phaseT / 65);
-      else drawBanner(ctx, '¡PELEA!', (this.phaseT - 65) / 45, '#ffffff', '#ff3b3b', 52);
+      if (this.phaseT < 65) drawBanner(ctx, this.run ? 'WAVE ' + this.run.wave : `ROUND ${this.round}`, this.phaseT / 65);
+      else drawBanner(ctx, 'FIGHT!', (this.phaseT - 65) / 45, '#ffffff', '#ff3b3b', 52);
     } else if (this.phase === 'ko' || this.phase === 'over') {
       const t = this.phase === 'over' ? 999 : this.phaseT;
       if (t < 110) drawBanner(ctx, this.koText, t / 110, '#ff6b6b', '#b30000', 60);
       else {
         const w = this.roundWinner;
-        const txt = w ? `¡GANA ${displayName(w)}!` : 'EMPATE';
+        const txt = w ? `${displayName(w)} WINS!` : 'DRAW';
         drawBanner(ctx, txt, Math.min(1, (t - 110) / 60), '#fff27a', '#ff7a00', 30);
       }
     }

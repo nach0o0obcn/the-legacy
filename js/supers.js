@@ -155,7 +155,7 @@ const SUPERS = {
           }));
         }
       },
-      draw(ctx, clock, t) { if (t < 16) speech(ctx, f.x, f.y - 106, '¡Ssssss!'); },
+      draw(ctx, clock, t) { if (t < 16) speech(ctx, f.x, f.y - 106, 'Ssssss!'); },
     };
   },
 
@@ -211,7 +211,7 @@ const SUPERS = {
         ctx.beginPath(); ctx.moveTo(x, y);
         for (let i = 1; i <= 10; i++) ctx.lineTo(x + f.facing * reach * i / 10, y + Math.sin(clock * 0.6 + i) * 2.5);
         ctx.stroke(); ctx.restore();
-        if (t < 40) speech(ctx, f.x, f.y - 106, '¡A merendar!');
+        if (t < 40) speech(ctx, f.x, f.y - 106, 'Snack time!');
       },
     };
   },
@@ -247,8 +247,8 @@ const SUPERS = {
         }
       },
       draw(ctx, clock, t) {
-        if (t < 30) speech(ctx, f.x, f.y - 106, '¡CUCUMBER ATTACK!');
-        else if (t >= 66 && t < 86) speech(ctx, f.x, f.y - 106, '¡Cómete las verduras!');
+        if (t < 30) speech(ctx, f.x, f.y - 106, 'CUCUMBER ATTACK!');
+        else if (t >= 66 && t < 86) speech(ctx, f.x, f.y - 106, 'Eat your veggies!');
         if (t >= 66 && t < 80) drawVeg(ctx, 'pepino', handOf(f)[0], handOf(f)[1] - 12, -0.4 * f.facing, 2.6);
       },
     };
@@ -275,7 +275,7 @@ const SUPERS = {
         ctx.font = 'bold 11px Arial'; ctx.textAlign = 'center';
         for (const n of notes) if (n.t < 60) { ctx.fillStyle = n.t % 20 < 10 ? '#ff573f' : '#ffe14a'; ctx.fillText(n.t % 2 ? '♪' : '♫', n.x, n.y); }
         if (t < 128) drawDizzy(ctx, opp.x, opp.y - 92 * opp.def.build.h, clock);
-        if (t < 70) speech(ctx, f.x, f.y - 106, '♪ ¡Esta va por vosotros! ♪');
+        if (t < 70) speech(ctx, f.x, f.y - 106, '♪ This one\'s for you! ♪');
       },
     };
   },
@@ -329,9 +329,9 @@ const SUPERS = {
         if (t > 80) { done = true; end = t + 4; }
       },
       draw(ctx, clock, t) {
-        if (t < 14) { speech(ctx, f.x, f.y - 90, '¡GRRRR!'); return; }
+        if (t < 14) { speech(ctx, f.x, f.y - 90, 'GRRRR!'); return; }
         drawDino(ctx, f.x, f.y, f.facing, clock, t >= 24 && !done);
-        if (t < 40) speech(ctx, f.x, f.y - 74, '¡ROAAAR!');
+        if (t < 40) speech(ctx, f.x, f.y - 74, 'ROAAAR!');
       },
       onEnd() { f.hidden = false; },
     };
@@ -387,7 +387,7 @@ const SUPERS = {
           }));
         }
       },
-      draw(ctx, clock, t) { if (t < 50) speech(ctx, f.x, f.y - 106, '¡Tacos al peso! ¿De qué? Mejor no preguntes'); },
+      draw(ctx, clock, t) { if (t < 50) speech(ctx, f.x, f.y - 106, 'Tacos by the pound! Of what? Better not ask'); },
     };
   },
 };

@@ -18,12 +18,12 @@ const UI = {
     // iPhone en Safari: la pantalla completa solo existe al añadirlo a la pantalla de inicio
     if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone) {
       const tip = document.createElement('p'); tip.className = 'ios-tip';
-      tip.innerHTML = 'Para jugar a <b>pantalla completa</b>: pulsa <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b>.';
+      tip.innerHTML = 'To play <b>full screen</b>: tap <b>Share</b> and then <b>Add to Home Screen</b>.';
       $('scr-mode').appendChild(tip);
     }
     document.querySelectorAll('[data-name]').forEach(el => el.textContent = GAME.name);
     document.title = GAME.name;
-    $('version').textContent = `v${GAME.version} · ${CHARACTERS.length} luchadores · ${this.wins} victorias`;
+    $('version').textContent = `v${GAME.version} · ${CHARACTERS.length} fighters · ${this.wins} wins`;
 
     // primer toque: activa el audio
     const unlock = () => { Sfx.unlock(); if (!Music.song) Music.play(Game.running ? Game.stageId : '_menu'); };
@@ -65,7 +65,7 @@ const UI = {
     const musicBtn = () => { Music.setOn(!Music.on); if (Music.on && !Music.timer) Music.play(Game.running ? Game.stageId : '_menu'); this.refreshLabels(); Sfx.select(); };
     $('m-music').onclick = musicBtn; $('p-music').onclick = musicBtn;
     $('p-restart').onclick = () => { this.showPause(false); this.startFight(); };
-    $('p-quit').onclick = () => { this.showPause(false); if (this.run) this.finishRun('Retirada'); else this.toMenu(); };
+    $('p-quit').onclick = () => { this.showPause(false); if (this.run) this.finishRun('Retired'); else this.toMenu(); };
 
     $('scr-vs').onclick = () => this.vsDone && this.vsDone();
     Game.onMatchEnd = res => this.showResult(res);
@@ -86,8 +86,8 @@ const UI = {
 
   refreshLabels() {
     $('diff-label').textContent = DIFFICULTIES[this.difficulty];
-    $('mode-label').textContent = this.mode === 'mobile' ? 'MÓVIL' : 'PC';
-    $('music-label').textContent = $('music-label2').textContent = Music.on ? 'SÍ' : 'NO';
+    $('mode-label').textContent = this.mode === 'mobile' ? 'MOBILE' : 'PC';
+    $('music-label').textContent = $('music-label2').textContent = Music.on ? 'ON' : 'OFF';
     $('ctl-pc').classList.toggle('current', this.mode !== 'mobile');
     $('ctl-mobile').classList.toggle('current', this.mode === 'mobile');
   },
@@ -137,7 +137,7 @@ const UI = {
     });
     const r = document.createElement('div');
     r.className = 'tile random'; r.dataset.i = -1; r.textContent = '?';
-    r.title = 'Aleatorio';
+    r.title = 'Random';
     r.onclick = () => {
       if (this.sel.cursor === -1) this.selectConfirm();
       else { this.sel.cursor = -1; Sfx.select(); this.refreshSelect(); }
@@ -161,8 +161,8 @@ const UI = {
 
   refreshSelect() {
     const s = this.sel;
-    $('sel-title').textContent = this.waves ? 'OLEADAS · ELIGE TU LUCHADOR' : s.step === 'p1' ? 'ELIGE TU LUCHADOR' : 'ELIGE A TU RIVAL';
-    $('sel-ok').textContent = s.step === 'p1' ? 'CONFIRMAR' : '¡A LUCHAR!';
+    $('sel-title').textContent = this.waves ? 'WAVES · CHOOSE YOUR FIGHTER' : s.step === 'p1' ? 'CHOOSE YOUR FIGHTER' : 'CHOOSE YOUR RIVAL';
+    $('sel-ok').textContent = s.step === 'p1' ? 'CONFIRM' : 'FIGHT!';
     document.querySelectorAll('#grid .tile').forEach(t => {
       const i = +t.dataset.i;
       t.classList.toggle('sel', i === s.cursor && !t.classList.contains('locked'));
@@ -171,8 +171,8 @@ const UI = {
     const pv = $('pv-canvas');
     if (s.cursor === -1) {
       pv.getContext('2d').clearRect(0, 0, pv.width, pv.height);
-      $('pv-name').textContent = 'ALEATORIO';
-      $('pv-desc').textContent = 'Que decida el destino';
+      $('pv-name').textContent = 'RANDOM';
+      $('pv-desc').textContent = 'Let fate decide';
       $('pv-stats').innerHTML = '';
       $('pv-special').textContent = '';
       $('pv-move').textContent = '';
@@ -187,14 +187,14 @@ const UI = {
     $('pv-desc').textContent = c.desc;
     const bar = v => `<div class="bar"><i style="width:${Math.min(100, v * 100)}%"></i></div>`;
     $('pv-stats').innerHTML =
-      `<span>VELOCIDAD</span>${bar(c.stats.speed / 1.4)}` +
-      `<span>FUERZA</span>${bar(c.stats.power / 1.4)}` +
-      `<span>SALTO</span>${bar(c.stats.jump / 1.3)}` +
-      `<span>VIDA</span>${bar(c.stats.health / 130)}`;
+      `<span>SPEED</span>${bar(c.stats.speed / 1.4)}` +
+      `<span>POWER</span>${bar(c.stats.power / 1.4)}` +
+      `<span>JUMP</span>${bar(c.stats.jump / 1.3)}` +
+      `<span>HEALTH</span>${bar(c.stats.health / 130)}`;
     $('pv-special').textContent = c.superName + (c.junior ? ' · 80 %' : '');
     const move = SIGNATURES[c.id];
     const button = this.mode === 'mobile' ? 'P' : 'J';
-    $('pv-move').textContent = move ? 'Adelante + ' + button + ' · ' + move.name : '';
+    $('pv-move').textContent = move ? 'Forward + ' + button + ' · ' + move.name : '';
   },
 
   selectConfirm() {
@@ -253,7 +253,7 @@ const UI = {
     $('vs2-name').textContent = b.name;
     const stage = STAGES[this.stageIdx];
     $('vs-stage').textContent = this.run
-      ? 'OLEADA ' + this.run.wave + (this.run.boss ? ' · JEFE' : '') + ' · ' + DIFFICULTIES[this.run.level] + ' · ' + stage.name
+      ? 'WAVE ' + this.run.wave + (this.run.boss ? ' · BOSS' : '') + ' · ' + DIFFICULTIES[this.run.level] + ' · ' + stage.name
       : stage.name + ' · ' + stage.place;
     this.show('vs');
     Sfx.bell();
@@ -265,7 +265,7 @@ const UI = {
     this.show(null);
     const r = this.run, rival = this.def2();
     $('p-restart').hidden = !!r;
-    $('p-quit').textContent = r ? 'TERMINAR OLEADAS' : 'SALIR AL MENÚ';
+    $('p-quit').textContent = r ? 'END WAVES' : 'QUIT TO MENU';
     if (r) {
       // Aplicar la dificultad a esta copia, sin modificar los atributos originales.
       const extra = Math.min(40, Math.max(0, r.wave - 5) * 2) + (r.boss ? 25 : 0);
@@ -277,8 +277,8 @@ const UI = {
   openWaves() {
     this.run = null; this.waves = true;
     const best = this.readRanks()[0];
-    $('waves-record').textContent = best ? 'OLEADA ' + best.wave : 'SIN MARCAS';
-    $('waves-player').textContent = best ? best.name + ' · ' + best.fighter : 'Sé el primero en la tabla';
+    $('waves-record').textContent = best ? 'WAVE ' + best.wave : 'NO SCORES YET';
+    $('waves-player').textContent = best ? best.name + ' · ' + best.fighter : 'Be the first on the board';
     this.show('waves');
   },
 
@@ -310,15 +310,15 @@ const UI = {
   showRanks(score = null, reason = '') {
     this.pendingScore = score;
     this.show('rank');
-    $('rank-play').textContent = score ? 'NUEVA PARTIDA' : 'JUGAR';
+    $('rank-play').textContent = score ? 'NEW GAME' : 'PLAY';
     $('run-summary').hidden = !score;
     $('rank-form').hidden = !score;
     $('rank-name').value = '';
     $('rank-status').textContent = '';
     if (score) {
-      $('run-score').textContent = score.fighter + ' · Oleada ' + score.wave + ' · ' + reason;
+      $('run-score').textContent = score.fighter + ' · Wave ' + score.wave + ' · ' + reason;
       const stats = document.createElement('small');
-      stats.textContent = score.hits + ' dados · ' + score.specials + ' especiales · ' + score.received + ' recibidos';
+      stats.textContent = score.hits + ' dealt · ' + score.specials + ' specials · ' + score.received + ' taken';
       $('run-score').append(stats);
     }
     this.scores = this.readRanks();
@@ -330,16 +330,16 @@ const UI = {
 
   // Tabla mundial (si Firebase está configurado). Si falla, se queda la local.
   loadWorld(mine) {
-    $('rank-where').textContent = Online.ready ? 'OLEADAS · CARGANDO MUNDIAL…' : 'OLEADAS · ESTE NAVEGADOR';
+    $('rank-where').textContent = Online.ready ? 'WAVES · LOADING WORLD…' : 'WAVES · THIS BROWSER';
     if (!Online.ready) return Promise.resolve();
     const ticket = this.rankTicket = (this.rankTicket || 0) + 1;
     return Online.load().then(rows => {
       if (ticket !== this.rankTicket || this.current !== 'rank') return;
       this.world = true; this.scores = rows;
-      $('rank-where').textContent = 'OLEADAS · CLASIFICACIÓN MUNDIAL';
+      $('rank-where').textContent = 'WAVES · WORLD LEADERBOARD';
       this.drawRanks(mine && rows.find(r => r.name === mine.name && r.wave === mine.wave && r.hits === mine.hits && r.received === mine.received));
     }).catch(() => {
-      if (ticket === this.rankTicket) $('rank-where').textContent = 'OLEADAS · ESTE NAVEGADOR (SIN CONEXIÓN)';
+      if (ticket === this.rankTicket) $('rank-where').textContent = 'WAVES · THIS BROWSER (OFFLINE)';
     });
   },
 
@@ -356,7 +356,7 @@ const UI = {
     list.replaceChildren();
     if (!this.scores.length) {
       const cell = list.insertRow().insertCell();
-      cell.colSpan = 7; cell.textContent = 'Aún no hay marcas guardadas';
+      cell.colSpan = 7; cell.textContent = 'No scores yet';
     }
     this.scores.forEach((s, i) => {
       const row = list.insertRow();
@@ -370,26 +370,26 @@ const UI = {
   saveScore() {
     if (!this.pendingScore) return;
     const name = $('rank-name').value.trim().slice(0, 16);
-    if (!name) { $('rank-status').textContent = 'Escribe tu nombre para guardar.'; $('rank-name').focus(); return; }
+    if (!name) { $('rank-status').textContent = 'Type your name to save.'; $('rank-name').focus(); return; }
     const mine = { ...this.pendingScore, name };
     const all = [...this.readRanks(), mine].sort((a,b) => b.wave - a.wave || b.hits - a.hits || a.received - b.received);
     const place = all.indexOf(mine) + 1;
     const rows = all.slice(0, GAME.RANK_LIMIT);
     try { localStorage.setItem('mh_waves_v1', JSON.stringify(rows)); }
-    catch { $('rank-status').textContent = 'El navegador no ha podido guardar la partida.'; return; }
+    catch { $('rank-status').textContent = 'The browser could not save your score.'; return; }
     this.pendingScore = null;
     $('rank-form').hidden = true;
     Sfx.confirm();
     if (!Online.ready) {
       this.scores = rows;
-      $('rank-status').textContent = place <= GAME.RANK_LIMIT ? '¡Guardado! Puesto ' + place : 'Tu marca queda fuera de las 100 mejores.';
+      $('rank-status').textContent = place <= GAME.RANK_LIMIT ? 'Saved! Rank ' + place : 'Your score is outside the top 100.';
       this.drawRanks(mine);
       return;
     }
-    $('rank-status').textContent = 'Enviando a la clasificación mundial…';
+    $('rank-status').textContent = 'Sending to the world leaderboard…';
     Online.send(mine)
-      .then(() => { $('rank-status').textContent = '¡Guardado en la clasificación mundial!'; return this.loadWorld(mine); })
-      .catch(() => { $('rank-status').textContent = 'Sin conexión: guardado solo en este navegador (puesto ' + place + ').'; this.scores = rows; this.drawRanks(mine); });
+      .then(() => { $('rank-status').textContent = 'Saved to the world leaderboard!'; return this.loadWorld(mine); })
+      .catch(() => { $('rank-status').textContent = 'Offline: saved in this browser only (rank ' + place + ').'; this.scores = rows; this.drawRanks(mine); });
   },
 
   showResult(res) {
@@ -399,24 +399,24 @@ const UI = {
       if (res === 'win') {
         this.run.wave++;
         this.nextWave();
-      } else this.finishRun(res === 'draw' ? 'Empate' : 'Fin de partida');
+      } else this.finishRun(res === 'draw' ? 'Draw' : 'Game over');
       return;
     }
     Music.play('_menu');
     const t = $('res-title');
-    t.textContent = res === 'win' ? '¡VICTORIA!' : res === 'lose' ? 'DERROTA' : 'EMPATE';
+    t.textContent = res === 'win' ? 'VICTORY!' : res === 'lose' ? 'DEFEAT' : 'DRAW';
     t.classList.toggle('lose', res === 'lose');
     const winner = res === 'lose' ? this.def2() : this.def1();
     drawPortrait($('res-canvas'), winner, { full: true });
     $('res-sub').textContent = res === 'win'
-      ? `${winner.name} gana a ${CHARACTERS[this.sel.p2].name} (CPU ${DIFFICULTIES[this.difficulty]})`
-      : res === 'lose' ? `${winner.name} te ha dado una paliza. ¿Revancha?` : 'Nadie gana esta vez';
+      ? `${winner.name} beats ${CHARACTERS[this.sel.p2].name} (CPU ${DIFFICULTIES[this.difficulty]})`
+      : res === 'lose' ? `${winner.name} gave you a beating. Rematch?` : 'Nobody wins this time';
     let unlockMsg = '';
     if (res === 'win') {
       const before = this.unlockedCount();
       this.wins++; localStorage.setItem('mh_wins', this.wins);
       const after = this.unlockedCount();
-      if (after > before) unlockMsg = `🔓 ¡NUEVO MUNDO: ${STAGES[after - 1].name}!`;
+      if (after > before) unlockMsg = `🔓 NEW STAGE: ${STAGES[after - 1].name}!`;
     }
     $('res-unlock').textContent = unlockMsg;
     this.show('result');
@@ -462,7 +462,7 @@ const UI = {
       t.classList.toggle('sel', i === this.stageIdx);
       const base = STAGES.filter(x => x.unlocked).length;
       const need = (i - base + 1) * GAME.WINS_PER_UNLOCK - this.wins;
-      t.querySelector('.sname').textContent = ok ? st.name : st.tbd ? '🔒 PRÓXIMAMENTE' : `🔒 GANA ${need} COMBATE${need === 1 ? '' : 'S'}`;
+      t.querySelector('.sname').textContent = ok ? st.name : st.tbd ? '🔒 COMING SOON' : `🔒 WIN ${need} FIGHT${need === 1 ? '' : 'S'}`;
     });
     const st = STAGES[this.stageIdx];
     $('stage-info').textContent = `${st.name} — ${st.place}`;

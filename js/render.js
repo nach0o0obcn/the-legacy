@@ -898,7 +898,7 @@ function drawMeter(ctx, f, x, y, rightSide, clock) {
     ctx.fillStyle = f.def.aura; ctx.fillRect(rightSide ? x0 + (total - 2) * (1 - k) : x0, y + ch + 3, (total - 2) * k, 3);
     outlinedText(ctx, f.def.superName + '  ★', rightSide ? x0 - 4 : x0 + total + 4, y + 3, f.def.superName.length > 15 ? 7 : 8, Math.floor(clock / 6) % 2 ? '#fff' : '#ffd000', '#a00000', rightSide ? 'right' : 'left', 2.5);
   } else {
-    outlinedText(ctx, 'RACHA', rightSide ? x0 - 4 : x0 + total + 4, y + 3, 7, '#9fd8ff', '#000', rightSide ? 'right' : 'left', 2);
+    outlinedText(ctx, 'STREAK', rightSide ? x0 - 4 : x0 + total + 4, y + 3, 7, '#9fd8ff', '#000', rightSide ? 'right' : 'left', 2);
   }
 }
 
@@ -906,7 +906,7 @@ function drawHUD(ctx, g) {
   const bw = 180, clock = g.clock;
   drawBar(ctx, g.p1, 16, 12, bw, false, clock);
   drawBar(ctx, g.p2, GAME.W - 16 - bw, 12, bw, true, clock);
-  drawNamePlate(ctx, g.p1, 16, 33, false, 'TÚ', '#3df2ff');
+  drawNamePlate(ctx, g.p1, 16, 33, false, 'YOU', '#3df2ff');
   drawNamePlate(ctx, g.p2, GAME.W - 16, 33, true, 'CPU', '#ff8c3d');
   // victorias de ronda
   for (let i = 0; i < GAME.ROUNDS_TO_WIN; i++) {
@@ -939,7 +939,7 @@ function drawHUD(ctx, g) {
       outlinedText(ctx, String(f.combo), 0, 0, 30, '#ffe23a', '#a00000', al, 4);
       ctx.font = "bold 30px Impact, 'Arial Black', sans-serif";
       const w = ctx.measureText(String(f.combo)).width;
-      outlinedText(ctx, 'GOLPES', al === 'left' ? w + 4 : -w - 4, 6, 11, '#ffffff', '#a00000', al, 3);
+      outlinedText(ctx, 'HITS', al === 'left' ? w + 4 : -w - 4, 6, 11, '#ffffff', '#a00000', al, 3);
       ctx.restore();
     }
   }

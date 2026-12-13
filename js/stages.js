@@ -109,7 +109,7 @@ const StageArt = (() => {
     if (e < 66) {
       box(405, 119, 310, 40, '#9b1224');
       c.font = 'italic 900 27px Arial'; c.textAlign = 'center'; c.fillStyle = '#fff';
-      c.fillText((flock.dir === 1 ? '▶▶  ' : '') + '¡SALTA!' + (flock.dir === -1 ? '  ◀◀' : ''), 560, 149);
+      c.fillText((flock.dir === 1 ? '▶▶  ' : '') + 'JUMP!' + (flock.dir === -1 ? '  ◀◀' : ''), 560, 149);
       return;
     }
     const x = flockX(game);
