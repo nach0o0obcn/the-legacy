@@ -1,0 +1,11 @@
+# Fotos y material original privado: nunca se publican
+originales-privados/*
+!originales-privados/.gitkeep
+
+# Sistema / editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+node_modules/
+*.log
