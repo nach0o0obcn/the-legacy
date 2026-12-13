@@ -11,16 +11,16 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve(process
   p.setDefaultTimeout(5000)
   await p.goto(url)
   await p.tap('#waves')
+  await p.locator('#grid button').nth(8).tap()
   await p.locator('#grid button').last().tap()
-  await p.tap('#start')
   const opponents=new Set()
-  for(let n=0;n<8;n++){
+  for(let n=0;n<16;n++){
    const id=await p.evaluate(()=>{
     const [f,t]=fighters
-    t.ready=99
+    t.ready=t.think=99
     keys.add('KeyZ')
     for(let i=0;i<5;i++){
-     t.x=f.x+100;f.attack=0;f.ready=0;update(.01)
+     t.x=f.x+100;f.attack=0;f.ready=0;update(.01);update(.11)
     }
     keys.clear()
     castSpecial(f,t)
@@ -32,8 +32,8 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve(process
    })
    opponents.add(id)
    await p.waitForSelector('aside')
-   assert.equal(await p.isVisible('#record'),n===7)
-   if(n<7)await p.tap('#again')
+   assert.equal(await p.isVisible('#record'),n===15)
+   if(n<15)await p.tap('#again')
   }
   assert.equal(opponents.size,8);assert(!opponents.has(8))
   await p.fill('input','Nacho')
@@ -44,7 +44,7 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve(process
   await p.goto(url)
   await p.tap('#ranking')
   await p.tap('#waveScores')
-  assert.deepEqual(await p.locator('tbody td').allTextContents(),['1','Nacho','Vic','Campeón 8/8','48','8','8'])
+  assert.deepEqual(await p.locator('tbody td').allTextContents(),['1','Nacho','Vic','Medium','Champion 8/8','96','16','16'])
   assert.deepEqual(errors,[])
   console.log('OK · 8 rivales y tabla persistente',url)
  }finally{await b.close()}

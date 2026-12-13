@@ -138,7 +138,7 @@ function flock(t){
  if(elapsed<0)return
  if(elapsed<1.1){
   box(405,119,310,40,'#9b1224')
-  label((wave.dir===1?'▶▶  ':'')+'¡SALTA!'+(wave.dir===-1?'  ◀◀':''),560,149,27)
+  label((wave.dir===1?'▶▶  ':'')+'JUMP!'+(wave.dir===-1?'  ◀◀':''),560,149,27)
   return
  }
  const x=wave.dir===1?(elapsed-1.1)*720-50:1170-(elapsed-1.1)*720

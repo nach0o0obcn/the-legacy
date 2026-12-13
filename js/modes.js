@@ -1,58 +1,55 @@
-let mode='duel',run=null,choosing=false
+const levels=['Pussy','Easy','Medium','Hard','Hardcore!']
+let level=Number(localStorage.legacyLevel??2)
+let mobile=localStorage.legacyDevice?localStorage.legacyDevice==='Mobile':matchMedia('(pointer:coarse)').matches
+let mode='duel',run=null
+const arenas=['Red Light District','Dam Square','Jewish Quarter','Tulip Fields','Kindergarten','The Ghetto','Supermarket']
 function home(){
  playing=false
  keys.clear()
  run=null
  fighters=[]
- choosing=false
- for(const el of [menu,result,$('#board'),$('#touch'),$('#picker'),$('#back')])el.hidden=true
+ for(const el of [result,$('#board'),$('#guide'),$('#touch'),$('#picker'),$('header')])el.hidden=true
  $('#home').hidden=false
- select(Number(localStorage.legacyStage)||0)
 }
 function chooseMode(next){
  mode=next
  activate()
  $('#home').hidden=true
- choosing=true
  showRoster(0)
 }
-function setupFight(){
- choosing=false
- menu.hidden=false
- $('#back').hidden=false
- $('#swap').hidden=$('#pick1').hidden=mode==='waves'
- $('#menu small').textContent=mode==='waves'?'8 OLEADAS  /  ELIGE EL PRIMER ESCENARIO':'1 VS CPU  /  ELIGE ESCENARIO'
- refreshPicks()
-}
 function newRun(){
- const order=roster.map((_,i)=>i).filter(i=>i!==picks[0])
+ const order=roster.map((_,i)=>i).filter(i=>!picks.includes(i))
  for(let i=order.length-1;i>0;i--){
   const j=Math.floor(random()*(i+1))
   const a=order[i];order[i]=order[j];order[j]=a
  }
- run={mode,id:picks[0],order:mode==='waves'?order:[picks[1]],first:stage,wins:0,given:0,taken:0,specials:0}
+ const first=Number($('#arena').value)
+ run={mode,id:picks[0],order:mode==='waves'?[picks[1],...order]:[picks[1]],first:first<0?Math.floor(random()*worlds.length):first,wins:0,given:0,taken:0,specials:0,rounds:[0,0],level:levels[level]}
  start()
 }
 function endRound(){
  playing=false
  keys.clear()
  const diff=fighters[0].hp-fighters[1].hp
- const round=run.wins+1
- if(diff>0)run.wins++
- const more=diff>0&&run.wins<run.order.length
- const verdict=diff>0?'Victoria':diff<0?'Derrota':'Empate'
- run.progress=mode==='duel'?verdict:run.wins===run.order.length?'Campeón 8/8':'Oleada '+round+'/8'
- $('#round').textContent=roster[run.id].name+' · '+(mode==='duel'?'1 VS CPU':'OLEADA '+round+'/8')+' · '+roster[fighters[1].id].name
- $('h2').textContent=mode==='waves'&&diff>0&&!more?'¡Campeón!':verdict
- $('#stats').textContent=run.given+' golpes dados · '+run.taken+' recibidos · '+run.specials+' especiales'
+ if(diff)run.rounds[diff>0?0:1]++
+ const [a,b]=run.rounds,finished=a===2||b===2
+ const waveNumber=run.wins+1
+ if(a===2)run.wins++
+ const more=a===2&&run.wins<run.order.length
+ const final=finished&&!more
+ run.progress=mode==='duel'?(a===2?'Win ':'Loss ')+a+'–'+b:run.wins===run.order.length?'Champion 8/8':'Wave '+waveNumber+'/8'
+ $('#round').textContent=roster[run.id].name+'   '+a+' – '+b+'   '+roster[fighters[1].id].name+(mode==='waves'?'  ·  WAVE '+waveNumber+'/8':'')
+ $('h2').textContent=!diff?'Draw':!finished?(diff>0?'Round won':'Round lost'):more?'Wave cleared':b===2?'Defeat':mode==='waves'?'Champion!':'Victory'
+ $('#stats').textContent=run.given+' hits dealt · '+run.taken+' taken · '+run.specials+' specials'
  result.hidden=false
- $('#touch').hidden=$('#back').hidden=true
- $('#record').hidden=more
+ $('#touch').hidden=$('header').hidden=true
+ $('#record').hidden=!final
  $('#record input').value=localStorage.legacyName||''
- $('#again').textContent=more?'Siguiente · '+roster[run.order[run.wins]].name:mode==='duel'?'Revancha':'Nueva serie'
+ $('#again').textContent=!finished?(diff?'Next round':'Replay round'):more?'Next · '+roster[run.order[run.wins]].name:mode==='duel'?'Rematch':'New run'
  $('#again').onclick=()=>{
-  if(more)start()
-  else{stage=run.first;newRun()}
+  if(final)return newRun()
+  if(more)run.rounds=[0,0]
+  start()
  }
  note(240,diff>0?720:65,.8,.24)
 }
@@ -63,8 +60,8 @@ function saveResult(e){
  e.preventDefault()
  const name=$('#record input').value.trim()
  if(!name||!run||$('#record').hidden)return
- const {id,progress,wins,given,taken,specials}=run
- const rows=[{name,id,mode,progress,wins,given,taken,specials},...records()]
+ const {id,level,progress,wins,given,taken,specials}=run
+ const rows=[{name,id,mode,level,progress,wins,given,taken,specials},...records()]
  rows.sort((a,b)=>b.wins-a.wins||a.taken-b.taken||b.given-a.given)
  localStorage.legacyRecords=JSON.stringify(rows)
  localStorage.legacyName=name
@@ -81,7 +78,7 @@ function showBoard(filter){
  $('#empty').hidden=!!rows.length
  rows.forEach((r,i)=>{
   const row=body.insertRow()
-  for(const val of [i+1,r.name,roster[r.id].name,r.progress,r.given,r.taken,r.specials])row.insertCell().textContent=val
+  for(const val of [i+1,r.name,roster[r.id].name,r.level||'—',r.progress.replace('Campeón','Champion').replace('Oleada','Wave').replace('Victoria','Win').replace('Derrota','Loss').replace('Empate','Draw'),r.given,r.taken,r.specials])row.insertCell().textContent=val
  })
  $('#scroll').scrollTop=0
 }
@@ -93,6 +90,21 @@ function initModes(){
  $('#waveScores').onclick=()=>showBoard('waves')
  $('#return').onclick=$('#exit').onclick=$('#back').onclick=home
  $('#record').onsubmit=saveResult
- $('#start').onclick=newRun
+ $('#difficulty').selectedIndex=level
+ $('#difficulty').onchange=e=>{level=e.target.selectedIndex;localStorage.legacyLevel=level}
+ function deviceLabel(){$('#device').textContent='Mode · '+(mobile?'Mobile':'PC')}
+ deviceLabel()
+ $('#device').onclick=()=>{
+  mobile=!mobile
+  localStorage.legacyDevice=mobile?'Mobile':'PC'
+  deviceLabel()
+ }
+ $('#help').onclick=()=>{$('#home').hidden=true;$('#guide').hidden=false}
+ $('#closeGuide').onclick=home
+ const arena=$('#arena')
+ arena.add(new Option('Random',-1))
+ arenas.forEach((name,i)=>arena.add(new Option(name,i)))
+ arena.value=localStorage.legacyArena||'-1'
+ arena.onchange=()=>localStorage.legacyArena=arena.value
  home()
 }

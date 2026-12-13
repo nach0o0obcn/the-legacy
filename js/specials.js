@@ -30,7 +30,7 @@ function runSpecial(f,dt){
   if(f.id===3)t.slow=time+5
   else{
    damage(t,f.id===6||f.id===7?30:20,f.dir,f)
-   if(f.id===4){t.stun=s.end;t.cast=null;t.attack=0}
+   if(f.id===4){t.stun=s.end;t.cast=null;t.attack=0;t.pending=false}
    if(f.id===6){t.v=825;t.fly=f.dir*695}
   }
  }

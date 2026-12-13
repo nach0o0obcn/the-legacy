@@ -16,13 +16,13 @@ const assert=require('node:assert/strict')
   await p.tap('#duel')
   await p.locator('#grid button').nth(6).tap()
   await p.locator('#grid button').nth(7).tap()
-  await p.tap('#start')
+
   await p.evaluate(()=>{
    const [f,t]=fighters
-   t.ready=50;t.x=f.x+100
+   t.ready=t.think=50;t.x=f.x+100
    keys.add('KeyZ')
    for(let j=0;j<5;j++){
-    t.x=f.x+100;f.attack=0;f.ready=0;update(.01)
+    t.x=f.x+100;f.attack=0;f.ready=0;update(.01);update(.11)
     if(f.combo!==j+1)throw Error('racha')
     if(j<4){castSpecial(f,t);if(f.cast)throw Error('especial anticipado')}
    }

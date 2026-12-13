@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#110f17">
@@ -8,31 +8,35 @@
 <link rel="stylesheet" href="css/game.css">
 <main>
 <canvas width="1120" height="630" aria-label="Escenario de lucha"></canvas>
-<header><b>THE <em>LEGACY</em></b><button id="back" hidden>‹ Menú</button><button id="sound">♫ Audio</button><button id="full" aria-label="Pantalla completa">⛶</button></header>
+<header hidden><button id="back">‹ Menu</button><button id="sound">Music</button></header>
+<button id="full" aria-label="Fullscreen">⛶</button>
 <div id="home">
 <small>AMSTERDAM &nbsp; / &nbsp; ARCADE</small>
 <strong>THE <em>LEGACY</em></strong>
-<button id="duel">1 VS CPU <span>Elige tu rival</span></button>
-<button id="waves">OLEADAS <span>Vence a los 8</span></button>
-<button id="ranking">RESULTADOS <span>Tabla local</span></button>
+<button id="duel">PLAY VS CPU</button>
+<button id="waves">WAVES</button>
+<div class="pair"><button id="ranking">Leaderboard</button><button id="help">Controls</button></div>
+<label>Difficulty<select id="difficulty"><option>Pussy</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Hardcore!</option></select></label>
+<div class="pair"><button id="device"></button><button id="music"></button></div>
 </div>
-<section id="menu" hidden>
-<div id="players"><button id="pick0"></button><button id="swap" aria-label="Intercambiar personajes">⇄</button><button id="pick1"></button></div>
-<small>AMSTERDAM &nbsp; / &nbsp; ELIGE ESCENARIO</small>
-<h1></h1><p></p>
-<nav></nav>
-<footer><button id="start">LUCHAR &nbsp; ▶</button><span>← → Mover &nbsp; ↑ Saltar &nbsp; Z Puño &nbsp; X Patada<br>5 golpes seguidos · C Especial</span></footer>
-</section>
-<div id="picker" hidden><div id="pickHead"><strong id="who"></strong><button id="closePicker">Volver</button></div><div id="grid"></div></div>
+<div id="guide" hidden>
+<div class="bar">CONTROLS<button id="closeGuide">Back</button></div>
+<dl><dt>Move / Jump</dt><dd>← → / ↑</dd><dt>Punch / Kick</dt><dd>Z / X</dd><dt>Guard</dt><dd>Hold ↓</dd><dt>Special</dt><dd>C</dd></dl>
+<p>Land 5 hits in a row to charge your special. A miss or taking damage breaks the streak. A full charge stays until used.</p>
+<p>Win two rounds to take the match. In Waves, beat all eight opponents. Jump to dodge pigeons at Dam Square.</p>
+<p>On mobile, use the on-screen buttons. Turn your phone sideways for a wider view.</p>
+</div>
+<div id="picker" hidden><div id="pickHead"><strong id="who"></strong><button id="closePicker">Back</button></div><div id="grid"></div>
+<div id="stageBar"><label>Arena <select id="arena"></select></label><span id="hint"></span></div></div>
 <aside hidden><small id="round"></small><h2></h2><div id="stats"></div>
-<form id="record"><input aria-label="Tu nombre" placeholder="Tu nombre" required maxlength="20" autocomplete="off"><button>Guardar resultado</button></form>
-<div><button id="again">Revancha</button> <button id="exit">Menú principal</button></div></aside>
+<form id="record"><input aria-label="Your name" placeholder="Your name" required maxlength="20" autocomplete="off"><button>Save score</button></form>
+<div><button id="again">Rematch</button> <button id="exit">Main menu</button></div></aside>
 <div id="board" hidden>
-<div class="bar"><strong>RESULTADOS · LOCAL</strong><button id="return">Menú principal</button></div>
-<div id="filters"><button id="duelScores">1 vs CPU</button> <button id="waveScores">Oleadas</button></div>
-<div id="scroll"><table><thead><tr><th>#</th><th>Nombre</th><th>Personaje</th><th>Progreso</th><th>Dados</th><th>Recibidos</th><th>Especiales</th></tr></thead><tbody></tbody></table><div id="empty">Todavía no hay resultados en este dispositivo.</div></div>
+<div class="bar"><strong>LOCAL LEADERBOARD</strong><button id="return">Main menu</button></div>
+<div id="filters"><button id="duelScores">1 vs CPU</button> <button id="waveScores">Waves</button></div>
+<div id="scroll"><table><thead><tr><th>#</th><th>Name</th><th>Fighter</th><th>Difficulty</th><th>Progress</th><th>Hits dealt</th><th>Taken</th><th>Specials</th></tr></thead><tbody></tbody></table><div id="empty">No scores on this device yet.</div></div>
 </div>
-<div id="touch" hidden><button data-key="ArrowLeft">◀</button><button data-key="ArrowRight">▶</button><button data-key="ArrowUp">▲</button><button data-key="KeyZ">Puño</button><button data-key="KeyX">Patada</button><button data-key="KeyC">Especial</button></div>
+<div id="touch" hidden><button data-key="ArrowLeft">◀</button><button data-key="ArrowRight">▶</button><button data-key="ArrowUp">▲</button><button data-key="ArrowDown">Guard</button><button data-key="KeyZ">Punch</button><button data-key="KeyX">Kick</button><button data-key="KeyC">Special</button></div>
 </main>
-<script src="js/worlds.js"></script><script src="js/avatars.js"></script><script src="js/specials.js"></script><script src="js/modes.js"></script><script src="js/game.js"></script>
+<script src="js/worlds.js"></script><script src="js/avatars.js"></script><script src="js/specials.js"></script><script src="js/modes.js"></script><script src="js/art.js"></script><script src="js/game.js"></script>
 </html>

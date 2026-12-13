@@ -7,7 +7,7 @@ const write=(name,data)=>{
  fs.mkdirSync(path.dirname(file),{recursive:true})
  fs.writeFileSync(file,data)
 }
-for(const name of ['index.html','manifest.json','css/game.css','js/game.js','js/worlds.js','js/specials.js','js/modes.js','assets/interfaz/icon.png',...fs.readdirSync('assets/escenarios').filter(n=>n.endsWith('.webp')).map(n=>'assets/escenarios/'+n)])write(name,fs.readFileSync(name))
+for(const name of ['index.html','manifest.json','css/game.css','js/game.js','js/worlds.js','js/specials.js','js/modes.js','js/art.js','assets/interfaz/icon.png',...fs.readdirSync('assets/escenarios').filter(n=>n.endsWith('.webp')).map(n=>'assets/escenarios/'+n)])write(name,fs.readFileSync(name))
 const src=fs.readFileSync('js/avatars.js','utf8')
 function masked(name,color,shade,index){
  const sprite=document.createElement('canvas')

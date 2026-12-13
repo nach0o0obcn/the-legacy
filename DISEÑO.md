@@ -1,10 +1,11 @@
 # Documento de diseño
 
 The Legacy es un juego de lucha arcade 2D ambientado en Ámsterdam.
-La demo enfrenta al jugador con la CPU durante 60 segundos. Gana quien deja al rival sin vida o conserva más vida al acabar el tiempo.
+Cada asalto dura hasta 60 segundos. Gana quien deja al rival sin vida o conserva más vida al acabar el tiempo. Los empates se repiten y el primero en ganar dos asaltos vence.
 
 ## Modos y resultados
-En 1 vs CPU se eligen ambos avatares. En Oleadas el juego sortea los ocho rivales restantes, cambia de escenario y repone la vida en cada victoria. La CPU se mueve más rápido conforme avanza la serie. Perder o empatar termina la serie.
+En ambos modos se eligen o sortean los dos primeros luchadores. En Waves se barajan los otros siete rivales, se cambia de escenario entre combates y se repone la vida en cada asalto. La CPU se mueve más rápido conforme avanza la serie. Perder un combate termina la serie.
+La dificultad modifica la velocidad, la frecuencia de decisión, la defensa, los saltos y el daño de la CPU. La guardia bloquea golpes básicos. Los especiales y el daño ambiental atraviesan la guardia.
 Cada impacto del oponente o del jugador cuenta una vez, incluidos los especiales con daño. Las palomas quedan fuera de la estadística. Los especiales se cuentan al activarlos. La tabla de cada modo se ordena por victorias, menos golpes recibidos y más golpes dados. Se guarda en localStorage.
 
 ## Escenarios

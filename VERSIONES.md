@@ -1,5 +1,10 @@
 # Historial de versiones
 
+## v0.5.0 — Combates a dos victorias (2026-12-13)
+- Menú centrado en inglés con cinco dificultades, modo PC o móvil y control de música.
+- Selección de rival o sorteo. Dos asaltos ganados por combate, con repetición de empates.
+- Cuerpos articulados individuales, guardia, golpes con tiempo de impacto, comentarios en bocadillos y público bilingüe.
+
 ## v0.4.0 — Menú y oleadas (2026-12-13)
 - Menú principal, selección por retrato, gestos y mandíbula articulada.
 - Duelo contra la CPU o serie de ocho rivales sin repetición.
