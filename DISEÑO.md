@@ -16,7 +16,7 @@ Los pétalos, las hojas y las luces animan los tulipanes, The Ghetto y el superm
 ## Implementación (v0.6.0)
 Desde la v0.6.0 el juego usa el motor de MATHERHAPERS: mundo lógico de 480 x 270 a 60 fps, estados de luchador (idle, walk, crouch, jump, attack, hitstun, blockstun, down, ko, super), parry, contraataques, IA por niveles, oleadas sin fin y música procedural.
 Los fondos de The Legacy se siguen dibujando en su espacio de 1120 x 630 y se escalan (js/stages.js). El suelo coincide.
-Las caras son recortes de 256 px con transparencia y un rig (ojos, boca, barbilla) para parpadear y abrir la boca.
+Las caras son recortes de 512 px por el contorno de la cabeza (pelo incluido) con transparencia y un rig (ojos, boca, barbilla) para parpadear y abrir la boca.
 Los ataques secretos están en js/supers.js. El modo súper se activa con 4 golpes seguidos sin recibir daño.
 
 ## Implementación anterior (hasta v0.5.0)

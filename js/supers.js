@@ -77,22 +77,32 @@ function glow(ctx, x, y, r, color, core) {
 function mouthOf(f) { return [f.x + f.facing * 9 * f.def.build.w, f.y - 60 * f.def.build.h]; }
 function handOf(f) { return [f.x + f.facing * 24 * f.def.build.w, f.y - 46 * f.def.build.h]; }
 
-// Wessel: el rival queda a cámara lenta (lo lee el luchador con f.slow)
-function makeSlowMark(game, opp, frames) {
-  opp.slow = frames;
-  return {
-    update() { return opp.slow > 0 && opp.state !== 'ko'; },
-    draw(ctx, clock) {
-      const y = opp.y - 92 * opp.def.build.h + Math.sin(clock * 0.08) * 2;
-      ctx.save();
-      ctx.font = 'bold 9px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#58ddff'; ctx.strokeStyle = '#04263a'; ctx.lineWidth = 2;
-      const txt = 'z Z  ' + Math.ceil(opp.slow / 60) + ' s';
-      ctx.strokeText(txt, opp.x, y); ctx.fillText(txt, opp.x, y);
-      ctx.restore();
-    },
-  };
+// Wessel: verduras para el Cucumber Attack
+function drawVeg(ctx, kind, x, y, rot, k = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
+  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+  if (kind === 'pepino') {
+    ctx.fillStyle = '#2f8f3a'; ctx.beginPath(); ctx.ellipse(0, 0, 10, 3.6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#58c05a'; ctx.beginPath(); ctx.ellipse(-1, -1.2, 7.5, 1.3, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1d5e26'; for (let i = -7; i <= 7; i += 3.5) { ctx.fillRect(i, 1.2, 1, 1); ctx.fillRect(i + 1.7, -2.4, 1, 1); }
+    ctx.fillStyle = '#c9b25a'; ctx.fillRect(9.4, -0.8, 1.8, 1.6);
+  } else if (kind === 'zanahoria') {
+    ctx.fillStyle = '#f27a1a'; ctx.beginPath(); ctx.moveTo(-4, -3.4); ctx.lineTo(9, 0); ctx.lineTo(-4, 3.4); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#b4520c'; ctx.beginPath(); ctx.moveTo(0, -1.6); ctx.lineTo(1.6, -0.6); ctx.moveTo(3, 1.2); ctx.lineTo(4.6, 0.4); ctx.stroke();
+    ctx.fillStyle = '#4cb443'; ctx.beginPath(); ctx.moveTo(-4, 0); ctx.lineTo(-9, -3.5); ctx.lineTo(-7, 0); ctx.lineTo(-9, 3.5); ctx.closePath(); ctx.fill();
+  } else if (kind === 'tomate') {
+    ctx.fillStyle = '#e3342a'; ctx.beginPath(); ctx.arc(0, 0, 4.6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.beginPath(); ctx.arc(-1.5, -1.6, 1.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#3d9a34'; for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; ctx.beginPath(); ctx.ellipse(Math.cos(a) * 1.4, -4 + Math.sin(a) * 0.8, 1.8, 0.7, a, 0, Math.PI * 2); ctx.fill(); }
+  } else {
+    ctx.fillStyle = '#8fce6a'; ctx.fillRect(-1.3, 0, 2.6, 5.5);
+    ctx.fillStyle = '#2f8a2e';
+    for (const [cx, cy, r] of [[-3, -1, 2.8], [0, -3, 3], [3, -1, 2.8], [0, 0, 2.6]]) { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = '#4fae45'; ctx.beginPath(); ctx.arc(-1, -3.2, 1.2, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
 }
+const VEG_SPLASH = { pepino: '#7fd06a', zanahoria: '#ff9a3a', tomate: '#ff3b2a', brocoli: '#4fae45' };
 
 function drawDino(ctx, x, y, dir, clock, run) {
   ctx.save(); ctx.translate(x, y); ctx.scale(dir, 1);
@@ -206,24 +216,40 @@ const SUPERS = {
     };
   },
 
-  // ---------- WESSEL: DAD MODE ----------
-  papa(game, f, opp) {
+  // ---------- WESSEL: CUCUMBER ATTACK (lluvia de verduras y pepino gigante al final) ----------
+  verduras(game, f, opp) {
+    const kinds = ['zanahoria', 'tomate', 'pepino', 'brocoli', 'zanahoria', 'tomate'];
     return {
-      dur: 60,
+      dur: 96,
       update(t) {
-        f.superPose = t < 24 ? 'win' : 'punch';
-        if (t === 24) {
-          Sfx.special(); game.shake = 6;
-          superHit(game, f, opp, 6, { hitstun: 20, push: 1 });
-          game.fx.push(makeSlowMark(game, opp, 5 * 60));
+        f.superPose = t < 14 ? 'windup' : (t >= 70 && t < 80 ? 'windup' : (t % 10 < 5 ? 'punch' : 'windup'));
+        const throwT = (t - 14) / 9;
+        if (t >= 14 && t <= 59 && Number.isInteger(throwT)) {
+          const [x, y] = handOf(f), kind = kinds[throwT % kinds.length];
+          // parábola hacia el pecho del rival (aunque se agache)
+          const vx = 5.6, n = Math.max(5, Math.abs(opp.x - x) / vx), ty = opp.y - opp.bh * 0.5, g = 0.12;
+          Sfx.whoosh();
+          game.fx.push(makeShot(game, f, opp, {
+            x, y: y - 6, vx: f.facing * vx, vy: (ty - (y - 6) - g * n * n / 2) / n, g, r: 5, dmg: 3.5, splash: VEG_SPLASH[kind],
+            hit: { hitstun: 18, push: 0.7 },
+            draw(ctx, p) { drawVeg(ctx, kind, p.x, p.y, p.t * 0.35 * f.facing); },
+          }));
+        }
+        if (t === 80) {
+          // el pepino gigante: recto y girando
+          const [x, y] = handOf(f);
+          Sfx.special(); game.shake = 5;
+          game.fx.push(makeShot(game, f, opp, {
+            x, y: Math.min(y - 4, opp.y - opp.bh * 0.5), vx: f.facing * 7.5, r: 11, dmg: 9, splash: '#7fd06a',
+            hit: { knockdown: true, strong: true, push: 3.2 },
+            draw(ctx, p) { drawVeg(ctx, 'pepino', p.x, p.y, p.t * 0.5 * f.facing, 2.6); },
+          }));
         }
       },
       draw(ctx, clock, t) {
-        if (t < 40) speech(ctx, f.x, f.y - 106, '¡Hora de la siesta!');
-        if (t >= 24 && t < 44) {
-          ctx.save(); ctx.globalAlpha = 1 - (t - 24) / 20; ctx.strokeStyle = '#58ddff'; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.arc(f.x, f.y - 40, 10 + (t - 24) * 9, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-        }
+        if (t < 30) speech(ctx, f.x, f.y - 106, '¡CUCUMBER ATTACK!');
+        else if (t >= 66 && t < 86) speech(ctx, f.x, f.y - 106, '¡Cómete las verduras!');
+        if (t >= 66 && t < 80) drawVeg(ctx, 'pepino', handOf(f)[0], handOf(f)[1] - 12, -0.4 * f.facing, 2.6);
       },
     };
   },

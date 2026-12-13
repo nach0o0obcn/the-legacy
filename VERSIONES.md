@@ -1,5 +1,10 @@
 # Historial de versiones
 
+## v0.7.0 — Caras recortadas y Cucumber Attack (2026-12-13)
+- Caras nuevas a 512 px recortadas por el contorno real de la cabeza (pelo incluido), sin círculo ni óvalo, con más nitidez y color; ojos y boca recolocados para parpadear y hablar.
+- Wessel tiene un ataque secreto nuevo: CUCUMBER ATTACK. Lanza zanahorias, tomates, pepinos y brócoli y remata con un pepino gigante que derriba (unos 34 de daño en total).
+- Se quita el Dad Mode (rival a cámara lenta).
+
 ## v0.6.0 — Motor de MATHERHAPERS (2026-12-13)
 - Jugabilidad igual que MATHERHAPERS: física, puñetazo, patada, agacharse, bloqueo, parry, contraataques, golpe propio (hacia el rival + puño), bola especial ★ y modo súper tras 4 golpes seguidos.
 - Avatares estilo recortable: cabeza grande con la foto y cuerpo de dibujo, con 4 gestos por luchador (reposo, ataque, apartarse y victoria), parpadeo y boca que se abre.

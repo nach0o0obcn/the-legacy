@@ -55,7 +55,6 @@ class Fighter {
     this.parryWin = 0; this.parryCd = 0; this.parryType = 'high'; this.prevFwd = false; this.prevDown = false;
     this.squash = 0; this.trail = []; this.counter = false;
     this.talk = 0; this.speech = null; this.talkFrame = -99;
-    this.slow = 0;     // Dad Mode de Wessel: frames a media velocidad
   }
 
   // hablar: la boca se mueve mientras dura (sin texto = grito)
@@ -157,7 +156,6 @@ class Fighter {
   update(inp, opp, game) {
     if (this.hitstop > 0) { this.hitstop--; return; }
     this.t++;
-    if (this.slow > 0 && this.game && this.game.canAct) this.slow--;
     if (this.flash > 0) this.flash--;
     if (this.invuln > 0) this.invuln--;
     if (this.powered && this.state !== 'super' && game.canAct && --this.powerTimer <= 0) { this.powered = false; this.meter = 0; }
@@ -197,7 +195,7 @@ class Fighter {
           inp.buffer.up = 0;
           const dir = (h.right ? 1 : 0) - (h.left ? 1 : 0);
           this.vy = -JUMP_VY * this.def.stats.jump;
-          this.vx = dir * JUMP_VX * (0.8 + 0.2 * this.def.stats.speed) * (this.slow > 0 ? 0.5 : 1);
+          this.vx = dir * JUMP_VX * (0.8 + 0.2 * this.def.stats.speed);
           this.y -= 1;
           this.airAttacks = 0;
           this.setState('jump');
@@ -206,7 +204,7 @@ class Fighter {
         }
         if (crouch) { this.vx = 0; this.setState('crouch'); break; }
         const dir = (h.right ? 1 : 0) - (h.left ? 1 : 0);
-        const spd = WALK_SPEED * this.def.stats.speed * (dir === -toward ? 0.75 : 1) * (this.slow > 0 ? 0.5 : 1);
+        const spd = WALK_SPEED * this.def.stats.speed * (dir === -toward ? 0.75 : 1);
         this.vx = dir * spd;
         this.setState(dir ? 'walk' : 'idle');
         break;

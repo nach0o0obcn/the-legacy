@@ -19,7 +19,7 @@ Usa el motor de MATHERHAPERS (física, golpes, IA, controles y menús) con escen
 
 ## Caras
 - Las fotos originales están en `Personajes/` y **no se suben a GitHub** (.gitignore).
-- `tools/crop-faces.ps1` genera los recortes de cabeza en `img/caras/` (solo la cara, sin fondo).
+- `tools/cutout-faces.py` genera los recortes de cabeza en `img/caras/` (contorno real con pelo, sin fondo, 512 px) con rembg, gratis y en el propio PC. Las fotos de `Personajes/` nunca se suben.
 - La posición de ojos y boca de cada cara está en `FACE_RIG` de `js/config.js`.
 
 ## Documentos
