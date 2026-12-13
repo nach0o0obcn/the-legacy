@@ -10,13 +10,15 @@
 <canvas width="1120" height="630" aria-label="Escenario de lucha"></canvas>
 <header><b>THE <em>LEGACY</em></b><button id="back" hidden>‹ Mundos</button><button id="sound">♫ Audio</button><button id="full" aria-label="Pantalla completa">⛶</button></header>
 <section id="menu">
+<div id="players"><button id="pick0"></button><button id="swap" aria-label="Intercambiar personajes">⇄</button><button id="pick1"></button></div>
 <small>AMSTERDAM &nbsp; / &nbsp; ELIGE ESCENARIO</small>
 <h1></h1><p></p>
 <nav></nav>
-<footer><button id="start">LUCHAR &nbsp; ▶</button><span>← → Mover &nbsp; ↑ Saltar<br> Z Puño &nbsp; X Patada</span></footer>
+<footer><button id="start">LUCHAR &nbsp; ▶</button><span>← → Mover &nbsp; ↑ Saltar<br> Z Puño &nbsp; X Patada &nbsp; C Especial</span></footer>
 </section>
+<div id="picker" hidden><div id="pickHead"><strong id="who"></strong><button id="closePicker">Volver</button></div><div id="grid"></div></div>
 <aside hidden><h2></h2><button id="again">Revancha</button><button id="exit">Mundos</button></aside>
-<div id="touch" hidden><button data-key="ArrowLeft">◀</button><button data-key="ArrowRight">▶</button><button data-key="ArrowUp">▲</button><button data-key="KeyZ">Puño</button><button data-key="KeyX">Patada</button></div>
+<div id="touch" hidden><button data-key="ArrowLeft">◀</button><button data-key="ArrowRight">▶</button><button data-key="ArrowUp">▲</button><button data-key="KeyZ">Puño</button><button data-key="KeyX">Patada</button><button data-key="KeyC">Especial</button></div>
 </main>
-<script src="js/worlds.js"></script><script src="js/game.js"></script>
+<script src="js/worlds.js"></script><script src="js/avatars.js"></script><script src="js/specials.js"></script><script src="js/game.js"></script>
 </html>

@@ -26,6 +26,28 @@ aside button{font-size:2cqw}
 #touch button:nth-child(4){margin-left:auto;background:#175b85}
 #touch button:last-child{background:#a02447}
 [hidden]{display:none!important}
+#players{display:flex;gap:.7cqw;margin-bottom:1cqw}
+#players button{border-color:currentColor;font-size:1.55cqw}
+#picker{position:absolute;inset:0;z-index:5;background:#0d0a16f7;padding:2cqw 4cqw}
+#pickHead{display:flex;align-items:center;justify-content:space-between;font-size:2cqw;color:#ffdc54;margin-bottom:1cqw}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw}
+#grid button{background:linear-gradient(155deg,#30253e,#141323);border-bottom:.4cqw solid var(--accent);padding:.6cqw;display:grid;justify-items:center;gap:.2cqw}
+#grid button:hover,#grid .chosen{outline:2px solid var(--accent)}
+#grid button:disabled{opacity:.42;cursor:default}
+#grid canvas{width:9cqw;height:10.7cqw}
+#grid span:first-of-type{font:italic bold 2.2cqw Impact,Arial;color:var(--accent)}
+#grid span:last-child{font-size:1.1cqw;color:#c5c0d3}
+@media(orientation:portrait){
+ #players button{font-size:3cqw!important}
+ #picker{inset:-12cqw 0 auto;padding:3cqw}
+ #pickHead{font-size:4cqw}
+ #grid{grid-template-columns:repeat(2,1fr)}
+ #grid button{grid-template-columns:14cqw 1fr;font-size:3cqw}
+ #grid canvas{grid-row:span 3;width:13cqw;height:16cqw}
+ #grid span:first-of-type{font-size:4cqw}
+ #grid span:last-child{font-size:2.4cqw}
+ #touch button{padding:.5em}
+}
 @media(pointer:fine){#touch{display:none}}
 @media(orientation:portrait){
 main{margin-top:-18vh}
@@ -40,7 +62,10 @@ nav{flex-wrap:wrap}nav button{flex:0 0 21vw}
 main:has(section:not([hidden])){width:74dvh;top:11dvh}
 main:has(section:not([hidden])) header{top:-10dvh}
 main:has(section:not([hidden])) nav button{flex-basis:16dvh}
-main:has(section:not([hidden])) section{padding-top:7dvh}
+ main:has(section:not([hidden])) section{padding-top:3dvh;top:66%}
 main:has(section:not([hidden])) :is(small,p,footer,button){font-size:2dvh}
 main:has(section:not([hidden])) h1{font-size:5dvh}
+}
+@media(orientation:portrait) and (max-aspect-ratio: 3/4){
+ main:has(section:not([hidden])) section{top:65%;padding-top:5vw}
 }
